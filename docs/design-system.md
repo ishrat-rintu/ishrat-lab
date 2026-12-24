@@ -68,7 +68,7 @@ Rules separate real things only. Breakpoints: 48rem, 64rem, 80rem.
 
 ## 3D
 
-- Three.js through React Three Fiber; no other 3D helpers. Geometry is procedural, the studio
+- Plain Three.js, with no wrapper or helper libraries. Geometry is procedural, the studio
   lighting is a procedural PMREM environment, nothing is fetched at runtime.
 - A canvas is loaded only after the page is idle (hero) or near the viewport (lab), renders on
   demand, stops off screen, caps DPR at 1.75 and disposes what it creates.

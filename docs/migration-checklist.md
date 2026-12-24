@@ -1,0 +1,84 @@
+# Migration and preservation checklist
+
+What the portfolio had before the move to this repository, what happens to each part, and how
+the move was checked. Nothing is removed without the owner's approval.
+
+Status: **Kept** (unchanged), **Improved**, **Restored** (was missing from the redesign),
+**Replaced** (same job, new form), **Waiting** (needs a decision), **To do**.
+
+## Inventory before changes
+
+### The redesign, as migrated
+
+| Area | Existing implementation | Preserve | Required changes | Status |
+|---|---|---|---|---|
+| Header | Fixed bar, sliding underline on the active section, mobile menu | Yes | Playground link, theme switch | To do |
+| Hero | Five-layer 3D assembly that opens on scroll, with a drawn fallback | Yes, until a new direction is chosen | Four directions to choose from; résumé and social links | Waiting |
+| About | Statement, portrait, facts, three working principles | Yes | Less weight on one employer; mention the thesis | To do |
+| Work | Index of six, six project "rooms", filterable list of the rest | Yes, as detail content | Compact explorer in four categories | To do |
+| Expertise | Technology board linked to the projects that use each item | Yes | Add soft skills | To do |
+| Systems | Request flows drawn as diagrams | Yes | None | Kept |
+| Record | Timeline 2016 onwards, recognition and certificates | Yes | Education locations | To do |
+| Pin field | 3D pins that raise a typed word, with a drawn fallback | Yes | Becomes one experiment in the playground | To do |
+| Contact | Form, copy address, Dhaka time, GitHub and LinkedIn | Yes | Accept only JSON on the server | Improved |
+| Footer | Assembly drawing, résumé, links, back to top | Yes | Restore the old footer line | To do |
+| Motion | Line reveals, parallax, magnetic buttons, reduced-motion support | Yes | None | Kept |
+| Search and sharing | Metadata, share image, icons, sitemap, robots, structured data | Yes | None | Kept |
+| Not found | Old design | Replace | Match the new design | To do |
+
+### Features of the earlier site
+
+| Feature | In the redesign as migrated | Plan | Status |
+|---|---|---|---|
+| Light and dark theme switch, follows the system, remembers the choice | Missing | Restore for the new design | To do |
+| Particle playground: attract, repel, orbit, burst, pause, reset, pointer, touch and keyboard | Missing | Restore in the playground | To do |
+| "Playground" in the navigation | Missing | Restore | To do |
+| Résumé button and GitHub/LinkedIn icons in the hero | Missing from the hero | Restore | To do |
+| Portrait | In About | None | Kept |
+| Project filters (selected, web, AI and ML, experiments) | Layer filters | Four categories plus layer filters | To do |
+| "Explore more work" | A long list | Category disclosures | To do |
+| "Behind the build" highlights | Build notes on six projects | Details for every project | To do |
+| "More on GitHub" link | Missing | Restore | To do |
+| Soft skills | Missing | Restore | To do |
+| Languages with levels | In About | None | Kept |
+| Education with locations | No locations | Restore | To do |
+| Achievements, leadership | In Record | None | Kept |
+| Footer line "Thoughtfully built with Next.js & a little curiosity." | Missing | Restore | To do |
+| Contact heading "Something in mind? Let's build it." | "Tell me what you're building." | Keep the new line unless asked | Replaced |
+
+### Original component files
+
+These are still in `src/app/components/` and are not used by any page: `Navigation`, `Hero`,
+`Projects`, `Skills`, `Experience`, `Education`, `Achievements`, `Leadership`,
+`InteractivePlayground`, `Contact`, `ThemeToggle`, `Footer`, `SectionHeading`.
+They stay until the owner approves removing them. `framer-motion` is installed only for them.
+
+## Content changes compared with the live site
+
+Made during the redesign, so that every claim matches a public page or repository.
+
+- Name shown as "Ishrat Jahan Rintu"; the legal form is kept in the data.
+- GitHub account is `ishrat-swe` (the earlier username no longer resolves).
+- Restaurant system: "real-time order tracking" replaced by what the app does (order status).
+- Explore Ease: itinerary builder, booking, feedback and TensorFlow claims removed; the
+  duplicate "Destination Dairy" entry merged into it.
+- Tetris: "progressive levels" removed; it is drawn with PyOpenGL, not Pygame.
+- Source links removed for Tetris, brain MRI and plant disease (repositories under review).
+- "Ratatery Real State" corrected to "Ratatery Real Estate"; a placeholder Book Vibe source
+  link removed.
+- Farrior Homes links to an archived copy; Prepcart is not linked (the domain was parked).
+- Client projects are marked "Built at FB International BD".
+
+## Migration verification
+
+| Check | Result |
+|---|---|
+| Files | 111 copied with matching SHA-256; only the four agent-notes files left behind |
+| History | New; the old repository is untouched |
+| Components, assets, content | Byte-identical to the source in the first commit |
+| Dependencies | Three unused packages removed; `npm ci` clean, 0 known vulnerabilities |
+| Types, lint, build | Pass (one lint error fixed after the first commit) |
+| Sections | All eight render |
+| 3D | Both canvases load; no console errors |
+| Images and in-page links | None broken |
+| Horizontal overflow at 1440 px | None |
