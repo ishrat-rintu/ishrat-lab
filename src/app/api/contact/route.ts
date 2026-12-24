@@ -21,6 +21,11 @@ const fail = (error: string, status: number, code?: string) =>
   NextResponse.json({ error, code }, { status });
 
 export async function POST(request: Request) {
+  // Another website cannot send this content type from a visitor's browser
+  // without a CORS preflight, which fails here. Plain form posts are refused.
+  const type = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (type !== "application/json") return fail("Send the message as JSON.", 415);
+
   const body = await request.json().catch(() => null);
   const name = readText(body?.name);
   const email = readText(body?.email);
