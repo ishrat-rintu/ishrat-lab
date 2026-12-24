@@ -14,7 +14,7 @@ const SECTIONS: Record<string, string> = {
   expertise: "expertise",
   systems: "systems",
   record: "record",
-  lab: "",
+  playground: "playground",
   contact: "contact",
 };
 

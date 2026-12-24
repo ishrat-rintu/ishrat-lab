@@ -26,7 +26,10 @@ export const COPY = {
     systems: { heading: "How the parts connect", text: "Pick a flow and follow one request from screen to data." },
     journey: { heading: "Work, study and service", text: "School in Bogura, computer science at BRAC University, then full-stack work at FB International BD." },
     recognition: { heading: "Recognition", text: "A national-level data analytics award, programming contests, a chemistry olympiad and certificates." },
-    lab: { heading: "Pin field", text: "A small 3D experiment. Type a word and the pins raise it." },
+    playground: {
+      heading: "Serious about the work. Playful by nature.",
+      text: "A few small experiments. Take a moment, move things around, and see what happens.",
+    },
   },
   contact: {
     heading: "Tell me what you're building.",
