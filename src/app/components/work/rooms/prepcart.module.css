@@ -1,0 +1,64 @@
+/* A quiet room: no screenshot exists, so the parts themselves are the picture. */
+.parts {
+  list-style: none;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.parts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.25rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.bar {
+  grid-row: 1 / span 2;
+  width: 3rem;
+  height: 0.875rem;
+  background: var(--fg);
+}
+.layer {
+  color: var(--muted);
+  font-size: var(--type-note);
+  font-stretch: 82%;
+  font-weight: 600;
+}
+.tool {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.parts li[data-used="false"] .bar {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--muted);
+  opacity: 0.55;
+}
+.parts li[data-used="false"] .tool {
+  color: var(--muted);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (min-width: 64rem) {
+  .parts li {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .bar {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    width: 100%;
+  }
+  .layer {
+    grid-column: 3 / span 3;
+    grid-row: 1;
+    font-size: 0.9375rem;
+  }
+  .tool {
+    grid-column: 8 / -1;
+    grid-row: 1;
+  }
+}

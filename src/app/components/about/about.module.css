@@ -1,0 +1,112 @@
+.about {
+  padding-block: var(--section-space);
+}
+
+/* The pinned hero already ends on a full sheet, so the text starts sooner. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
+  :global(#top:not([data-static])) + .about {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+.statement {
+  max-width: 64rem;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-stretch: 108%;
+  font-weight: 520;
+  letter-spacing: -0.015em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.columns {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+.portrait {
+  width: min(100%, 23.75rem);
+  overflow: hidden;
+}
+.photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 50%;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.text {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  font-size: var(--type-lead);
+  line-height: 1.55;
+}
+.text > p {
+  max-width: 36rem;
+}
+.facts {
+  margin-top: 1.5rem;
+  font-size: var(--type-body);
+}
+.facts > div {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--muted);
+  font-size: var(--type-note);
+  font-stretch: 82%;
+  font-weight: 600;
+}
+
+.principles {
+  display: grid;
+  gap: 2.5rem var(--gutter);
+  margin-top: clamp(4rem, 8vw, 7rem);
+  list-style: none;
+}
+.principles li {
+  border-top: 1px solid var(--fg);
+  padding-top: 1.25rem;
+}
+.principles h3 {
+  font-size: 1.375rem;
+  font-stretch: 112%;
+}
+.principles p {
+  max-width: 34ch;
+  margin-top: 0.625rem;
+  color: var(--muted);
+}
+
+@media (min-width: 40rem) {
+  .facts > div {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+  .facts dt {
+    padding-top: 0.2rem;
+  }
+}
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .portrait {
+    grid-column: 2 / span 4;
+  }
+  .text {
+    grid-column: 7 / span 5;
+  }
+  .principles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

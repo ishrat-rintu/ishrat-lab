@@ -1,0 +1,77 @@
+.lab {
+  border-top: 1px solid var(--line);
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  border-block: 1px solid var(--line);
+}
+.drawn {
+  position: absolute;
+  inset: 4% 2%;
+  width: 96%;
+  height: 92%;
+}
+.drawn circle {
+  fill: var(--muted);
+  opacity: 0.45;
+}
+.drawn circle[data-on] {
+  fill: var(--fg);
+  opacity: 1;
+}
+.stage[data-live="true"] .drawn {
+  visibility: hidden;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.word {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: var(--type-note);
+  font-weight: 600;
+}
+.word input {
+  width: 14rem;
+  min-height: 3rem;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  background: none;
+  color: var(--fg);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.word input:focus-visible {
+  border-bottom-color: var(--accent);
+}
+.controls p {
+  flex: 1 1 14rem;
+  padding-bottom: 0.75rem;
+}
+
+@media (max-width: 47.99rem) {
+  .stage {
+    aspect-ratio: 8 / 5;
+  }
+}

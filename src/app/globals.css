@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. The reasoning behind them is in docs/design-system.md.
+ * Surfaces re-point the semantic names (--bg, --fg, --muted, --line, --accent,
+ * --focus), so a component never needs to know which surface it sits on.
+ */
+:root {
+  --graphite: #131416;
+  --plate: #222528;
+  --rule: #34383d;
+  --aluminium: #a4a9ad;
+  --off-white: #e9eae6;
+  --sheet: #d5d8d6;
+  --ink: #16181a;
+  --ink-soft: #3f4449;
+  --blue: #2436c7;
+  --blue-light: #8f9dff;
+
+  --bg: var(--graphite);
+  --fg: var(--off-white);
+  --muted: var(--aluminium);
+  --line: var(--rule);
+  --accent: var(--blue-light);
+  --focus: var(--blue-light);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --type-hero: clamp(2.5rem, 6.1vw, 6rem);
+  --type-section: clamp(2.125rem, 4.2vw, 3.75rem);
+  --type-room: clamp(2.75rem, 7vw, 6.5rem);
+  --type-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --type-body: 1.0625rem;
+  --type-note: 0.8125rem;
+
+  --page-max: 84rem;
+  --page-margin: clamp(1.25rem, 3.4vw, 3rem);
+  --gutter: clamp(1rem, 1.7vw, 1.5rem);
+  --section-space: clamp(6rem, 11vw, 10rem);
+  --header-height: 4rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 160ms;
+  --medium: 420ms;
+}
+
+@layer base {
+  html {
+    background: var(--graphite);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--type-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  section[id] {
+    scroll-margin-top: var(--header-height);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 560;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--blue);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Light surface: About only. */
+  .surface-sheet {
+    --bg: var(--sheet);
+    --fg: var(--ink);
+    --muted: var(--ink-soft);
+    --line: #9fa5a3;
+    --accent: var(--blue);
+    --focus: var(--blue);
+    background: var(--bg);
+    color: var(--fg);
+    color-scheme: light;
+  }
+  /* Saturated surface: Contact only. */
+  .surface-blue {
+    --bg: var(--blue);
+    --fg: #f4f5f2;
+    --muted: #d3d8fa;
+    --line: rgb(244 245 242 / 0.42);
+    --accent: #f4f5f2;
+    --focus: #f4f5f2;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .wrap {
+    width: min(100% - 2 * var(--page-margin), var(--page-max));
+    margin-inline: auto;
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .section {
+    position: relative;
+    padding-block: var(--section-space);
+  }
+  .rule {
+    display: block;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .heading-section {
+    font-size: var(--type-section);
+    font-stretch: 112%;
+    line-height: 1.02;
+  }
+  .lead {
+    font-size: var(--type-lead);
+    line-height: 1.45;
+    max-width: 38rem;
+  }
+  /* Technical annotation: a narrower cut of the same family, sentence case. */
+  .note {
+    color: var(--muted);
+    font-size: var(--type-note);
+    font-stretch: 82%;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding-inline: 1.375rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+  .btn-solid {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .btn-solid:hover {
+    background: var(--accent);
+  }
+  .btn-line {
+    border-color: var(--line);
+    color: var(--fg);
+  }
+  .btn-line:hover {
+    border-color: var(--fg);
+  }
+  .btn:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-weight: 560;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color var(--fast) var(--ease);
+  }
+  .link:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 2px;
+    background: var(--off-white);
+    color: var(--ink);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Line masks created by SplitText: leave room for descenders. */
+  .split-line-mask {
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+}

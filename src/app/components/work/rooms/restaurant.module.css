@@ -1,0 +1,69 @@
+/* A three-word name, set a step smaller than the other rooms. */
+.title {
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+}
+
+/* Two roles, two halves: what the customer sees, what the admin does. */
+.split {
+  display: grid;
+  gap: 4rem var(--gutter);
+}
+.split h4 {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--fg);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+.customer figure {
+  max-width: 35rem;
+}
+.tabs {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px 4px 0 0;
+}
+.cards {
+  overflow: hidden;
+  border-radius: 0 0 4px 4px;
+}
+.cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.customer figcaption {
+  margin-top: 0.75rem;
+}
+.customer ul {
+  list-style: none;
+  margin-top: 1.5rem;
+}
+.customer li {
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--line);
+}
+
+.admin ul {
+  list-style: none;
+  margin-bottom: 1rem;
+}
+.admin li {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--type-lead);
+  line-height: 1.35;
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .customer {
+    grid-column: 1 / span 6;
+  }
+  .admin {
+    grid-column: 8 / -1;
+  }
+}

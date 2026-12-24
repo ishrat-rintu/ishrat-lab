@@ -1,0 +1,48 @@
+/* Shared by the six project rooms. Rooms abut: a full-width rule, no gaps. */
+.room {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(5rem, 9vw, 8rem);
+  scroll-margin-top: var(--header-height);
+}
+.header {
+  display: grid;
+  gap: 1.75rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.title {
+  font-size: var(--type-room);
+  font-stretch: 100%;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+}
+.facts {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.stacked {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+}
+.stacked .title {
+  font-size: clamp(2.5rem, 3.4vw, 3.25rem);
+}
+.notes {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+@media (min-width: 64rem) {
+  .header {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .title {
+    grid-column: 1 / span 6;
+  }
+  .facts {
+    grid-column: 8 / -1;
+  }
+}

@@ -1,0 +1,80 @@
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  aspect-ratio: 1920 / 1000;
+}
+/* Taller than the frame so the drift never shows an edge. */
+.drift {
+  height: 116%;
+  margin-top: -4.6%;
+}
+.drift img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.caption {
+  margin-top: 1rem;
+}
+
+/* Four things that run behind the pages; one block crosses each, once. */
+.lanes {
+  list-style: none;
+  margin-top: clamp(4rem, 8vw, 6rem);
+  border-bottom: 1px solid var(--line);
+}
+.lanes li {
+  --at: clamp(0, calc(var(--p, 1) * 1.6 - var(--i) * 0.2), 1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem var(--gutter);
+  min-height: 4.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.lane {
+  font-size: 1.125rem;
+  font-weight: 560;
+}
+.tool {
+  color: var(--muted);
+  font-stretch: 82%;
+  font-weight: 600;
+}
+.track {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  height: 2px;
+  background: var(--line);
+}
+.track > span {
+  position: absolute;
+  top: -5px;
+  left: calc(var(--at) * (100% - 2.5rem));
+  width: 2.5rem;
+  height: 12px;
+  background: var(--accent);
+}
+
+@media (min-width: 48rem) {
+  .lanes li {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .lane {
+    grid-column: 1 / span 3;
+  }
+  .track {
+    grid-column: 4 / span 7;
+    grid-row: 1;
+  }
+  .tool {
+    grid-column: 11 / -1;
+    justify-self: end;
+  }
+}

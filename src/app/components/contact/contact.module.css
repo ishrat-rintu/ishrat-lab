@@ -1,0 +1,140 @@
+/* The close of the page: one screen, one colour, one thing to do. */
+.contact {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-block: clamp(4rem, 9svh, 8rem);
+}
+.intro {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: var(--type-lead);
+}
+
+.direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-block: clamp(2rem, 4svh, 3.5rem);
+  padding-block: clamp(1.25rem, 3svh, 2.25rem);
+  border-block: 1px solid var(--line);
+}
+/* Beside the button where there is room; otherwise the button wraps under it. */
+.email {
+  min-width: 0;
+  font-size: clamp(1.5rem, 7.6vw, 7rem);
+  font-stretch: 62%;
+  font-weight: 640;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-decoration: underline 0.04em transparent;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color var(--fast) var(--ease);
+}
+.email:hover {
+  text-decoration-color: currentColor;
+}
+
+.form {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 1.75rem;
+}
+.pair {
+  display: grid;
+  gap: 1.75rem var(--gutter);
+}
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+.field > span {
+  color: var(--muted);
+  font-size: var(--type-note);
+  font-weight: 600;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 1.125rem;
+}
+.field textarea {
+  padding-block: 0.625rem;
+  resize: vertical;
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  border-bottom-color: var(--fg);
+}
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.send:hover {
+  border-color: var(--fg);
+  background: transparent;
+  color: var(--fg);
+}
+.status {
+  flex: 1 1 14rem;
+  font-weight: 600;
+}
+.status a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.where {
+  display: grid;
+  grid-column: 1 / -1;
+  align-content: start;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.where dt {
+  color: var(--muted);
+  font-size: var(--type-note);
+  font-weight: 600;
+}
+.where dd {
+  font-size: var(--type-lead);
+  font-variant-numeric: tabular-nums;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+
+@media (min-width: 40rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .form {
+    grid-column: 1 / span 7;
+  }
+  .where {
+    grid-column: 9 / -1;
+    margin-top: 0;
+  }
+}

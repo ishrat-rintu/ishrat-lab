@@ -1,0 +1,58 @@
+/* Three columns moving at different speeds, like a front page being read. */
+.columns {
+  display: grid;
+  gap: 2.5rem var(--gutter);
+  align-items: start;
+}
+.side {
+  display: grid;
+  gap: 2.5rem;
+}
+.subheading {
+  margin-bottom: 0.875rem;
+  font-size: 1rem;
+  font-weight: 560;
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+  list-style: none;
+  color: var(--muted);
+}
+.feed img,
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.phone {
+  width: min(100%, 18rem);
+  justify-self: end;
+}
+.phone img {
+  border: 6px solid #0b0c0d;
+  border-radius: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .side {
+    grid-column: 1 / span 3;
+  }
+  .categories {
+    display: grid;
+  }
+  .feed {
+    grid-column: 4 / span 6;
+  }
+  .phone {
+    grid-column: 10 / -1;
+    width: 100%;
+    margin-top: 6rem;
+  }
+}

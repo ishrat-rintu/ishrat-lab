@@ -1,0 +1,314 @@
+/*
+ * The server renders the unpinned layout: one screen, then the exploded drawing.
+ * With scripting and motion allowed, the media query below turns it into a pinned
+ * stage, so there is no layout shift when JavaScript arrives.
+ */
+.hero {
+  position: relative;
+}
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--header-height) minmax(0, 1fr) auto auto;
+  height: 100svh;
+  min-height: 36rem;
+  overflow: clip;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--sheet);
+  visibility: hidden;
+}
+.frame {
+  position: relative;
+  z-index: 2;
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: center;
+  width: min(58vw, 100% - 2 * var(--page-margin));
+  min-height: 0;
+  /* Clear of the header, including the drawing's own dimension line. */
+  margin-top: 2.75rem;
+  opacity: var(--fade, 1);
+}
+.rest {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rest *,
+.exploded * {
+  vector-effect: non-scaling-stroke;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero[data-state="live"] .canvas {
+  opacity: var(--fade, 1);
+}
+.hero[data-state="live"] .rest {
+  opacity: 0;
+}
+
+/* Keeps the type readable where it crosses the part. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 55%,
+    rgb(19 20 22 / 0.62) 72%,
+    rgb(19 20 22 / 0.94) 90%
+  );
+}
+
+.headline {
+  position: relative;
+  z-index: 3;
+  grid-row: 3;
+  width: min(100% - 2 * var(--page-margin), var(--page-max));
+  margin: -0.62em auto 0;
+  font-size: var(--type-hero);
+  font-stretch: 118%;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  text-shadow: 0 0 36px rgb(19 20 22 / 0.9);
+}
+.line {
+  display: block;
+}
+
+.titleBlock {
+  position: relative;
+  z-index: 3;
+  grid-row: 4;
+  display: grid;
+  gap: 1.25rem;
+  width: min(100% - 2 * var(--page-margin), var(--page-max));
+  margin: 1.5rem auto 0;
+  padding-block: 1.25rem 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.name {
+  font-size: 1.5rem;
+  font-stretch: 125%;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.intro {
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+}
+
+/* Layer labels: placed by the scene, shown only while the stage is pinned. */
+.labels {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  list-style: none;
+}
+.labels li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate3d(calc(var(--x, -999px) - 50%), calc(var(--y, -999px) - 100% - 1.5rem), 0);
+}
+.labels li::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 50%;
+  width: 1px;
+  height: calc(var(--lead, 0px) + 1rem);
+  background: var(--muted);
+  opacity: 0.65;
+}
+.labels li:nth-child(even) {
+  transform: translate3d(calc(var(--x, -999px) - 50%), calc(var(--y, -999px) + 1.5rem), 0);
+}
+.labels li:nth-child(even)::after {
+  top: auto;
+  bottom: calc(100% + 0.25rem);
+}
+.labels strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: color var(--fast) var(--ease);
+}
+.labels li > span {
+  display: block;
+  color: var(--muted);
+  font-size: var(--type-note);
+  font-stretch: 82%;
+}
+.labels li[data-active="true"] strong {
+  color: var(--blue-light);
+}
+
+.cutter {
+  position: absolute;
+  top: var(--header-height);
+  bottom: 24%;
+  left: 0;
+  z-index: 5;
+  width: 1px;
+  background: var(--blue-light);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The unpinned version of the five layers. */
+.static {
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(5rem, 10vw, 8rem);
+}
+.exploded {
+  display: block;
+  width: min(100%, 60rem);
+  height: auto;
+  margin-inline: auto;
+}
+.static ol {
+  display: grid;
+  gap: 0 var(--gutter);
+  margin-top: 2.5rem;
+  list-style: none;
+}
+.static li {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+.static strong {
+  font-weight: 600;
+}
+@media (min-width: 64rem) {
+  .static ol {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .titleBlock {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .who {
+    grid-column: 1 / span 4;
+  }
+  .intro {
+    grid-column: 5 / span 4;
+  }
+  .actions {
+    grid-column: 10 / -1;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .headline {
+    margin-top: -0.3em;
+    font-size: clamp(2.125rem, 10vw, 2.75rem);
+    font-stretch: 108%;
+    line-height: 1;
+  }
+  .titleBlock {
+    gap: 0.875rem;
+    margin-top: 1rem;
+    padding-block: 1rem 1.25rem;
+  }
+  .name {
+    font-size: 1.25rem;
+  }
+  .intro {
+    font-size: 0.9375rem;
+  }
+  .frame {
+    width: calc(100% - 2 * var(--page-margin));
+    margin-block: 1rem 1.25rem;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
+  .hero:not([data-static]) {
+    height: 320svh;
+  }
+  .hero:not([data-static]) .stage {
+    position: sticky;
+    top: 0;
+  }
+  .hero:not([data-static]) .labels {
+    display: block;
+  }
+  .hero:not([data-static]) .static {
+    display: none;
+  }
+}
+
+/* Upright screens: shorter pin, and the labels become a list under the stack. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 36rem) and (max-aspect-ratio: 9/10) {
+  .hero:not([data-static]) {
+    height: 270svh;
+  }
+  .hero:not([data-static]) .labels {
+    top: auto;
+    right: var(--page-margin);
+    bottom: 1.5rem;
+    left: var(--page-margin);
+    display: grid;
+  }
+  .hero:not([data-static]) .labels li,
+  .hero:not([data-static]) .labels li:nth-child(even) {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    transform: none;
+  }
+  .hero:not([data-static]) .labels li::after {
+    display: none;
+  }
+  .hero:not([data-static]) .labels li > span {
+    text-align: right;
+    white-space: normal;
+  }
+}
