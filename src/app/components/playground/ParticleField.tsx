@@ -54,7 +54,7 @@ export default function ParticleField() {
     let font = "10px monospace";
 
     const readTheme = () => {
-      const light = document.documentElement.classList.contains("light");
+      const light = document.documentElement.dataset.theme === "light";
       palette = light ? ["#087f65", "#2963cf", "#8461c2"] : ["#5ee8bc", "#77b4ff", "#b7a3ff"];
       lineColor = light ? "36, 104, 87" : "110, 186, 163";
       ink = light ? "#4b6359" : "#8eb9a6";
@@ -225,7 +225,7 @@ export default function ParticleField() {
       readTheme();
       resume();
     });
-    themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    themes.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     document.addEventListener("visibilitychange", resume);
     resize();
 

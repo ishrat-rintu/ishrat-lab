@@ -40,7 +40,7 @@
   object-position: top;
   border: 6px solid #0b0c0d;
   border-radius: 1.5rem;
-  box-shadow: 0 2.5rem 4rem rgb(0 0 0 / 0.55);
+  box-shadow: 0 2.5rem 4rem var(--shadow);
 }
 .shots figcaption {
   grid-column: 1 / span 9;

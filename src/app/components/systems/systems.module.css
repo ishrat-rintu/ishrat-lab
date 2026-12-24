@@ -196,10 +196,10 @@
 }
 
 .refused rect {
-  fill: var(--off-white);
+  fill: var(--fg);
 }
 .node .refused text {
-  fill: var(--ink);
+  fill: var(--bg);
   font-size: 15px;
   font-weight: 700;
 }

@@ -7,7 +7,7 @@ import styles from "./chrome.module.css";
 /** The closed assembly returns, as a bookend to the first frame. */
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`surface-graphite ${styles.footer}`}>
       <div className={`wrap ${styles.footerGrid}`}>
         <RestDrawing className={styles.mark} />
         <div>

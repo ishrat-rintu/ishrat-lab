@@ -223,7 +223,7 @@ export default function HeroStage({ children }: { children: ReactNode }) {
   }, [reduced]);
 
   return (
-    <section id="top" ref={ref} className={styles.hero} aria-labelledby="hero-title">
+    <section id="top" ref={ref} className={`surface-graphite ${styles.hero}`} aria-labelledby="hero-title">
       {children}
     </section>
   );

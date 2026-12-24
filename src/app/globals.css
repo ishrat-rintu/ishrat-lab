@@ -23,6 +23,10 @@
   --line: var(--rule);
   --accent: var(--blue-light);
   --focus: var(--blue-light);
+  --alert: #ff6b4a;
+  --live: #5ee8bc;
+  --shadow: rgb(0 0 0 / 0.55);
+  color-scheme: dark;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --type-hero: clamp(2.5rem, 6.1vw, 6rem);
@@ -43,10 +47,27 @@
   --medium: 420ms;
 }
 
+/*
+ * The light theme: cool aluminium paper. The script in layout.tsx sets
+ * data-theme before the first paint, from the saved choice or the system.
+ */
+:root[data-theme="light"] {
+  --bg: #eceeec;
+  --fg: var(--ink);
+  --muted: #484e54;
+  --line: #c1c6c4;
+  --accent: var(--blue);
+  --focus: var(--blue);
+  --plate: #e0e3e1;
+  --alert: #a8331a;
+  --live: #087f65;
+  --shadow: rgb(22 24 26 / 0.22);
+  color-scheme: light;
+}
+
 @layer base {
   html {
-    background: var(--graphite);
-    color-scheme: dark;
+    background: var(--bg);
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -91,6 +112,19 @@
 }
 
 @layer components {
+  /* Always dark, in both themes: the hero, the footer and the not-found page. */
+  .surface-graphite {
+    --bg: var(--graphite);
+    --fg: var(--off-white);
+    --muted: var(--aluminium);
+    --line: var(--rule);
+    --accent: var(--blue-light);
+    --focus: var(--blue-light);
+    --plate: #222528;
+    background: var(--bg);
+    color: var(--fg);
+    color-scheme: dark;
+  }
   /* Light surface: About only. */
   .surface-sheet {
     --bg: var(--sheet);

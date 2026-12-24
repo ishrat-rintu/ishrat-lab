@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, NAV_ITEMS } from "@/content/site";
 import { personalInfo } from "@/data";
 import styles from "./chrome.module.css";
+import ThemeButton from "./ThemeButton";
 
 /** Sections observed for the active link; sub-sections report their parent. */
 const SECTIONS: Record<string, string> = {
@@ -111,18 +112,21 @@ export default function Header() {
           <span ref={indicator} className={styles.indicator} aria-hidden="true" />
         </nav>
 
-        <button
-          type="button"
-          className={styles.menuButton}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          onClick={() => {
-            menu.current?.showModal();
-            setOpen(true);
-          }}
-        >
-          Menu
-        </button>
+        <div className={styles.tools}>
+          <ThemeButton />
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            onClick={() => {
+              menu.current?.showModal();
+              setOpen(true);
+            }}
+          >
+            Menu
+          </button>
+        </div>
       </div>
 
       <dialog ref={menu} className={styles.sheet} aria-label="Menu" onClose={() => setOpen(false)}>

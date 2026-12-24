@@ -38,9 +38,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#131416",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eceeec" },
+    { media: "(prefers-color-scheme: dark)", color: "#131416" },
+  ],
+  colorScheme: "light dark",
 };
+
+/**
+ * Sets the theme before the first paint: the visitor's saved choice, else the
+ * system's. The storage key is the one the earlier site used.
+ */
+const themeScript = `(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()`;
 
 /** Who this site is about, for search engines. Only facts shown on the page. */
 const person = {
@@ -57,7 +66,10 @@ const person = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={archivo.variable} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content

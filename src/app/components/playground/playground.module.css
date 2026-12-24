@@ -118,7 +118,7 @@
   color: var(--fg);
 }
 .status[data-live="true"]::before {
-  background: #5ee8bc;
+  background: var(--live);
 }
 .canvas {
   display: block;
@@ -162,7 +162,7 @@
   font-weight: 600;
 }
 .verdict[data-passed="false"] {
-  color: #ff6b4a;
+  color: var(--alert);
 }
 .controls {
   display: flex;

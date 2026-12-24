@@ -1,17 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { RestDrawing } from "@/app/components/hero/Drawing";
+import { personalInfo } from "@/data";
+import styles from "@/app/components/chrome/chrome.module.css";
+
+export const metadata: Metadata = { title: `Page not found | ${personalInfo.name}` };
 
 export default function NotFound() {
   return (
-    <main id='main-content' tabIndex={-1} className='min-h-[70vh] flex items-center justify-center px-6'>
-      <div className='text-center section-shell rounded-2xl p-8'>
-        <h1 className='text-3xl font-[family-name:var(--font-display)] mb-3'>
-          Page Not Found
-        </h1>
-        <p className='text-[color:var(--muted)]'>
-          The page you are looking for does not exist.
-        </p>
-        <Link href='/' className='button button-primary mt-6'>
-          Back to home
+    <main id="main" tabIndex={-1} className={`surface-graphite ${styles.missing}`}>
+      <div className="wrap">
+        <RestDrawing className={styles.missingDrawing} />
+        <h1 className="heading-section">Page not found</h1>
+        <p className="lead">The address may be wrong, or the page has moved.</p>
+        <Link className="btn btn-solid" href="/">
+          Go to the home page
         </Link>
       </div>
     </main>
