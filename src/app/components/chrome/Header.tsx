@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, NAV_ITEMS } from "@/content/site";
 import { personalInfo } from "@/data";
@@ -87,10 +88,10 @@ export default function Header() {
   return (
     <header className={styles.header} data-solid={solid} data-named={named}>
       <div className={`wrap ${styles.bar}`}>
-        <a className={styles.brand} href="/#top">
+        <Link className={styles.brand} href="/#top">
           <span>{personalInfo.name}</span>
           <span>{personalInfo.title}</span>
-        </a>
+        </Link>
 
         <nav className={styles.nav} aria-label="Primary">
           <ul ref={list}>
