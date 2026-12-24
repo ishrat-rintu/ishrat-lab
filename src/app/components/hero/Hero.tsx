@@ -1,5 +1,7 @@
+import { Download } from "lucide-react";
 import { COPY } from "@/content/copy";
 import { LAYERS } from "@/content/layers";
+import { GITHUB_URL, LINKEDIN_URL, RESUME_PATH } from "@/content/site";
 import { personalInfo } from "@/data";
 import { ExplodedDrawing, RestDrawing } from "./Drawing";
 import HeroStage from "./HeroStage";
@@ -31,6 +33,17 @@ export default function Hero() {
             <p className={styles.role}>
               <span>{personalInfo.title}</span>
               <span>{personalInfo.location}</span>
+            </p>
+            <p className={styles.profiles}>
+              <a className="link" href={GITHUB_URL} target="_blank" rel="noreferrer">
+                GitHub<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a className="link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a className="link" href={RESUME_PATH} download>
+                Résumé (PDF) <Download size={15} aria-hidden="true" />
+              </a>
             </p>
           </div>
           <p className={styles.intro}>{COPY.hero.intro}</p>

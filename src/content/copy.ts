@@ -12,12 +12,13 @@ export const COPY = {
       "Much of a product is never on screen. I work on that part too: APIs, data models and AI features.",
     paragraphs: [
       "My main tools are React, Next.js, Node.js, NestJS and TypeScript. I also design databases, build REST APIs and handle hosting.",
-      "At FB International BD I built and maintained full-stack applications on client projects, designed SQL and NoSQL databases, and integrated AI features and custom machine learning models.",
+      "My undergraduate thesis at BRAC University was on a programmable machine vision system for industrial product quality assurance.",
+      "At FB International BD I built and maintained full-stack client applications, designed SQL and NoSQL databases, and integrated AI features and custom machine learning models. I also build projects of my own, and I am studying AI and machine learning at Programming Hero.",
     ],
     principles: [
       { title: "One system", text: "Interface, API and database have to fit each other, so I work across all three." },
       { title: "Roles are architecture", text: "Who can do what shapes the data and the API. On OCMP I designed permissions for three roles." },
-      { title: "Test by scenario", text: "On OCMP I led scenario-based testing of the backend." },
+      { title: "Test by scenario", text: "I have led scenario-based testing of a client backend." },
     ],
   },
   sections: {

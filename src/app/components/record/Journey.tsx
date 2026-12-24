@@ -33,6 +33,9 @@ const [job] = experiences;
 const [university, scouts] = leadershipActivities;
 const [course] = ongoingCourses;
 
+/** "BRAC University, Dhaka": the city is enough here. */
+const placed = (entry: (typeof education)[number]) => `${entry.institution}, ${entry.location.split(",")[0]}`;
+
 // Newest first. Spans follow the printed periods; a course with no start date
 // is drawn as open-ended at the present.
 const ENTRIES: Entry[] = [
@@ -61,7 +64,7 @@ const ENTRIES: Entry[] = [
   {
     kind: "study",
     title: degree.degree,
-    place: degree.institution,
+    place: placed(degree),
     period: degree.period,
     span: [2021, 2025],
     detail: (
@@ -83,7 +86,7 @@ const ENTRIES: Entry[] = [
   {
     kind: "study",
     title: higher.degree,
-    place: higher.institution,
+    place: placed(higher),
     period: higher.period,
     span: [2018, 2020],
     detail: <p>{higher.result}</p>,
@@ -99,7 +102,7 @@ const ENTRIES: Entry[] = [
   {
     kind: "study",
     title: secondary.degree,
-    place: secondary.institution,
+    place: placed(secondary),
     period: secondary.period,
     span: [2016, 2018],
     detail: <p>{secondary.result}</p>,

@@ -15,6 +15,7 @@ export default function Footer() {
           <p className="note">
             {personalInfo.title}, {personalInfo.location}
           </p>
+          <p className="note">Thoughtfully built with Next.js &amp; a little curiosity.</p>
         </div>
         <ul className={styles.footerLinks}>
           <li>

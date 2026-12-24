@@ -30,6 +30,7 @@ const usedIn = (technology: string) => {
 const RENAMED: Record<string, string> = { Database: "Databases", "AI / ML": "AI and machine learning", Tools: "Development tools" };
 
 export default function Expertise() {
+  const soft = skills.find((category) => category.name === "Soft Skills");
   const categories: Category[] = [
     ...skills
       .filter((category) => category.name !== "Soft Skills")
@@ -41,6 +42,8 @@ export default function Expertise() {
       name: "System architecture",
       items: ARCHITECTURE.map(([name, list]) => ({ name, projects: list })),
     },
+    // Last, and never linked: no project can prove these.
+    ...(soft ? [{ name: "Soft skills", items: soft.skills.map((name) => ({ name, projects: [] })) }] : []),
   ];
 
   return (

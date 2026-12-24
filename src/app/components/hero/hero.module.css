@@ -120,6 +120,13 @@
   color: var(--muted);
   font-size: 0.9375rem;
 }
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
 .intro {
   max-width: 44ch;
   font-size: 1rem;
