@@ -12,39 +12,42 @@ Status: **Kept** (unchanged), **Improved**, **Restored** (was missing from the r
 
 | Area | Existing implementation | Preserve | Required changes | Status |
 |---|---|---|---|---|
-| Header | Fixed bar, sliding underline on the active section, mobile menu | Yes | Playground link, theme switch | To do |
-| Hero | Five-layer 3D assembly that opens on scroll, with a drawn fallback | Yes, until a new direction is chosen | Four directions to choose from; résumé and social links | Waiting |
-| About | Statement, portrait, facts, three working principles | Yes | Less weight on one employer; mention the thesis | To do |
-| Work | Index of six, six project "rooms", filterable list of the rest | Yes, as detail content | Compact explorer in four categories | To do |
-| Expertise | Technology board linked to the projects that use each item | Yes | Add soft skills | To do |
-| Systems | Request flows drawn as diagrams | Yes | None | Kept |
-| Record | Timeline 2016 onwards, recognition and certificates | Yes | Education locations | To do |
-| Pin field | 3D pins that raise a typed word, with a drawn fallback | Yes | Becomes one experiment in the playground | To do |
+| Header | Fixed bar, sliding underline on the active section, mobile menu | Yes | Playground link, theme switch | Improved |
+| Hero | Five-layer 3D assembly that opens on scroll, with a drawn fallback | Yes, until a new direction is chosen | Four directions to choose from; résumé and profile links | Waiting (links restored) |
+| About | Statement, portrait, facts, three working principles | Yes | Less weight on one employer; mention the thesis | Improved |
+| Work | Index of six, six project "rooms", filterable list of the rest | Yes, as detail content | Compact explorer in four categories | Replaced: the rooms open inside the explorer |
+| Expertise | Technology board linked to the projects that use each item | Yes | Add soft skills | Improved |
+| Systems | Request flows drawn as diagrams | Yes | Colours that follow the theme | Kept |
+| Record | Timeline 2016 onwards, recognition and certificates | Yes | Education locations | Improved |
+| Pin field | 3D pins that raise a typed word, with a drawn fallback | Yes | Becomes one experiment in the playground | Improved |
 | Contact | Form, copy address, Dhaka time, GitHub and LinkedIn | Yes | Accept only JSON on the server | Improved |
-| Footer | Assembly drawing, résumé, links, back to top | Yes | Restore the old footer line | To do |
-| Motion | Line reveals, parallax, magnetic buttons, reduced-motion support | Yes | None | Kept |
+| Footer | Assembly drawing, résumé, links, back to top | Yes | Restore the old footer line | Restored |
+| Motion | Line reveals, parallax, magnetic buttons, reduced-motion support | Yes | Recalculate when a panel opens | Improved |
 | Search and sharing | Metadata, share image, icons, sitemap, robots, structured data | Yes | None | Kept |
-| Not found | Old design | Replace | Match the new design | To do |
+| Not found | Old design | Replace | Match the new design | Replaced |
 
 ### Features of the earlier site
 
-| Feature | In the redesign as migrated | Plan | Status |
+| Feature | In the redesign as migrated | What happened | Status |
 |---|---|---|---|
-| Light and dark theme switch, follows the system, remembers the choice | Missing | Restore for the new design | To do |
-| Particle playground: attract, repel, orbit, burst, pause, reset, pointer, touch and keyboard | Missing | Restore in the playground | To do |
-| "Playground" in the navigation | Missing | Restore | To do |
-| Résumé button and GitHub/LinkedIn icons in the hero | Missing from the hero | Restore | To do |
+| Light and dark theme switch, follows the system, remembers the choice | Missing | Rebuilt for the new design, same storage key; hero and footer stay dark | Restored |
+| Particle playground: attract, repel, orbit, burst, pause, reset, pointer, touch and keyboard | Missing | Ported as one experiment in the playground | Restored |
+| "Playground" in the navigation | Missing | Back in the header and mobile menu | Restored |
+| Résumé button and GitHub/LinkedIn icons in the hero | Missing from the hero | Back under the name, as text links | Restored |
 | Portrait | In About | None | Kept |
-| Project filters (selected, web, AI and ML, experiments) | Layer filters | Four categories plus layer filters | To do |
-| "Explore more work" | A long list | Category disclosures | To do |
-| "Behind the build" highlights | Build notes on six projects | Details for every project | To do |
-| "More on GitHub" link | Missing | Restore | To do |
-| Soft skills | Missing | Restore | To do |
+| Project filters (selected, web, AI and ML, experiments) | Layer filters | Four categories, with the layer filters across them | Replaced |
+| "Explore more work" | A long list | Each category opens and closes | Replaced |
+| "Behind the build" highlights | Build notes on six projects | Build notes on those six, highlights on the others that have them | Improved |
+| "More on GitHub" link | Missing | Under the explorer | Restored |
+| Soft skills | Missing | In the expertise board | Restored |
 | Languages with levels | In About | None | Kept |
-| Education with locations | No locations | Restore | To do |
+| Education with locations | No locations | The city is shown with each school | Restored |
 | Achievements, leadership | In Record | None | Kept |
-| Footer line "Thoughtfully built with Next.js & a little curiosity." | Missing | Restore | To do |
-| Contact heading "Something in mind? Let's build it." | "Tell me what you're building." | Keep the new line unless asked | Replaced |
+| Footer line "Thoughtfully built with Next.js & a little curiosity." | Missing | Back in the footer | Restored |
+| Contact heading "Something in mind? Let's build it." | "Tell me what you're building." | Keeps the new line unless asked | Replaced |
+
+Added along the way: an inspection experiment (threshold a drawn part and flag flaws) and the
+thesis entry under Academic and research.
 
 ### Original component files
 
@@ -52,6 +55,9 @@ These are still in `src/app/components/` and are not used by any page: `Navigati
 `Projects`, `Skills`, `Experience`, `Education`, `Achievements`, `Leadership`,
 `InteractivePlayground`, `Contact`, `ThemeToggle`, `Footer`, `SectionHeading`.
 They stay until the owner approves removing them. `framer-motion` is installed only for them.
+
+The redesign's `MoreWork.tsx` list is gone: its rows and layer filter now live in
+`work/Explorer.tsx`.
 
 ## Content changes compared with the live site
 

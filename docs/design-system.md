@@ -28,8 +28,19 @@ Tokens live in `src/app/globals.css`. Components use the semantic names, never r
 Layout blue is the dye brushed on metal before it is scribed. It is the only accent; project
 screenshots supply all other colour.
 
-Surfaces (`.surface-sheet`, `.surface-blue`) re-point `--bg`, `--fg`, `--muted`, `--line`,
-`--accent` and `--focus`.
+Surfaces (`.surface-graphite`, `.surface-sheet`, `.surface-blue`) re-point `--bg`, `--fg`,
+`--muted`, `--line`, `--accent` and `--focus`.
+
+### Light theme
+
+`data-theme="light"` on `<html>` re-points the semantic tokens: ground `#eceeec`, text
+`--ink`, secondary text `#484e54`, rules `#c1c6c4`, accent `--blue`. A script in `layout.tsx`
+sets the attribute before the first paint, from the saved choice (`localStorage.theme`) or the
+system. The hero, footer and 404 page use `.surface-graphite` and stay dark: the metal was lit
+for a dark studio. Over the hero the header stays light on dark.
+
+Three more tokens differ by theme: `--alert` (a failed inspection), `--live` (a running
+experiment) and `--shadow` (under project screenshots).
 
 ## Type
 
@@ -60,8 +71,11 @@ Rules separate real things only. Breakpoints: 48rem, 64rem, 80rem.
 - One ease: `--ease` (CSS) / `power3.out` (GSAP).
 - Page reveals are declared with data attributes and run by `components/motion/MotionRoot.tsx`
   (`data-reveal="lines|rise|mask|rule"`, `data-parallax`, `data-magnetic`). Headings reveal once.
-- Pinned storytelling uses CSS `position: sticky` inside a tall wrapper (hero, OCMP). No scroll
-  hijacking, no smooth-scroll library.
+- The one pinned sequence is the hero: CSS `position: sticky` inside a tall wrapper. No scroll
+  hijacking, no smooth-scroll library. OCMP and Farrior Homes draw a line as they are scrolled
+  past (`data-scrub`).
+- Opening or closing anything that changes the page height dispatches `layoutchange`, and
+  MotionRoot recalculates its scroll positions.
 - `prefers-reduced-motion`: no pins, no scrub, no line reveals; static drawings instead.
 - Nothing is hidden by CSS waiting for JavaScript, and the hero headline is painted from the
   first frame.
@@ -70,10 +84,24 @@ Rules separate real things only. Breakpoints: 48rem, 64rem, 80rem.
 
 - Plain Three.js, with no wrapper or helper libraries. Geometry is procedural, the studio
   lighting is a procedural PMREM environment, nothing is fetched at runtime.
-- A canvas is loaded only after the page is idle (hero) or near the viewport (lab), renders on
-  demand, stops off screen, caps DPR at 1.75 and disposes what it creates.
-- Every canvas has a server-rendered SVG with the same silhouette for no-JavaScript, no-WebGL,
-  data-saver and reduced-motion visitors.
+- A 3D canvas is loaded only after the page is idle (hero) or near the viewport (pin field),
+  renders on demand, stops off screen, caps DPR at 1.75 and disposes what it creates.
+- Each 3D canvas has an SVG drawing with the same silhouette behind it. The hero's is
+  server-rendered and is what no-JavaScript, no-WebGL, data-saver and reduced-motion visitors
+  see; the pin field shows its own without WebGL or on data saver, and does not animate for
+  reduced motion.
+
+## Work explorer
+
+Four categories open independently; one project is open at a time. Panels are rendered on the
+server and hidden until chosen, so their content is in the HTML. A project's address
+(`/#ocmp`) opens its category and panel. The six featured projects have their own layouts in
+`work/rooms/`; every other project uses `ProjectDetail`.
+
+## Playground
+
+One experiment is mounted at a time: a 2D particle field, the 3D pin field and the inspection
+demo. All work with a keyboard, and the particle field starts paused for reduced motion.
 
 ## Code conventions
 
