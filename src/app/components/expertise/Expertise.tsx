@@ -49,7 +49,7 @@ export default function Expertise() {
         <SectionHeading id="expertise-title" title={COPY.sections.expertise.heading}>
           <p>{COPY.sections.expertise.text}</p>
         </SectionHeading>
-        <Board categories={categories} projects={projects.map((project) => project.title)} />
+        <Board categories={categories} projects={projects.map(({ title, slug }) => ({ title, slug }))} />
       </div>
     </section>
   );

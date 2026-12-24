@@ -9,7 +9,12 @@ export interface Category {
 }
 
 /** Choosing a technology lights the projects that list it. */
-export default function Board({ categories, projects }: { categories: Category[]; projects: string[] }) {
+interface BoardProps {
+  categories: Category[];
+  projects: { title: string; slug: string }[];
+}
+
+export default function Board({ categories, projects }: BoardProps) {
   const [chosen, setChosen] = useState<{ category: string; name: string } | null>(null);
   const active = categories
     .find((category) => category.name === chosen?.category)
@@ -62,10 +67,10 @@ export default function Board({ categories, projects }: { categories: Category[]
         <ul>
           {projects.map((project) => (
             <li
-              key={project}
-              data-state={active ? (active.projects.includes(project) ? "on" : "off") : undefined}
+              key={project.slug}
+              data-state={active ? (active.projects.includes(project.title) ? "on" : "off") : undefined}
             >
-              {project}
+              <a href={`#${project.slug}`}>{project.title}</a>
             </li>
           ))}
         </ul>

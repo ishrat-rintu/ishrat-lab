@@ -8,7 +8,7 @@
   display: grid;
   gap: 4rem var(--gutter);
 }
-.split h4 {
+.split h5 {
   margin-bottom: 1.5rem;
   padding-bottom: 0.875rem;
   border-bottom: 1px solid var(--fg);

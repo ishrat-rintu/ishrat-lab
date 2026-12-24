@@ -187,17 +187,19 @@ export default function MotionRoot() {
       },
     );
 
-    // Expanding a <details> moves everything below it.
+    // Expanding a <details>, or a project in the Work list, moves everything below it.
     let frame = 0;
     const onToggle = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     };
     document.addEventListener("toggle", onToggle, true);
+    document.addEventListener("layoutchange", onToggle);
 
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("toggle", onToggle, true);
+      document.removeEventListener("layoutchange", onToggle);
       media.revert();
     };
   }, [pathname]);

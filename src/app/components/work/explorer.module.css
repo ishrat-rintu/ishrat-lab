@@ -1,0 +1,252 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.filters button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 560;
+  cursor: pointer;
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+.filters button:hover {
+  border-color: var(--fg);
+}
+.filters button[aria-pressed="true"] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+.filters p {
+  margin-left: 0.75rem;
+}
+
+.categories {
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.category {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--header-height);
+}
+
+/* A whole row answers to its one button. */
+.categoryRow,
+.projectRow {
+  position: relative;
+}
+.categoryRow button,
+.projectRow button {
+  text-align: left;
+  cursor: pointer;
+}
+.categoryRow button::after,
+.projectRow button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.categoryRow button:focus-visible,
+.projectRow button:focus-visible {
+  outline: none;
+}
+.categoryRow:has(button:focus-visible),
+.projectRow:has(button:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.categoryRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+.categoryTitle {
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+  font-stretch: 112%;
+}
+.categoryTitle button {
+  font: inherit;
+  font-stretch: inherit;
+  letter-spacing: inherit;
+  transition: color var(--fast) var(--ease);
+}
+.categoryRow:hover .categoryTitle button {
+  color: var(--accent);
+}
+.preview {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.preview span {
+  transition: opacity var(--medium) var(--ease);
+}
+.preview span[data-dim="true"] {
+  opacity: 0.32;
+}
+.count {
+  grid-column: 2;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.count svg,
+.toggle {
+  transition: rotate var(--medium) var(--ease);
+}
+.count svg[data-open="true"],
+.toggle[data-open="true"] {
+  rotate: 45deg;
+}
+
+.categoryNote {
+  padding-bottom: 0.875rem;
+}
+.projects {
+  list-style: none;
+}
+.project {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--header-height);
+}
+.projectRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.375rem 1.25rem;
+  padding-block: 1.125rem;
+  transition: opacity var(--medium) var(--ease);
+}
+.projectRow[data-dim="true"] {
+  opacity: 0.32;
+}
+.projectTitle {
+  font-size: 1.25rem;
+  font-weight: 560;
+  line-height: 1.25;
+}
+.projectTitle button {
+  font: inherit;
+  letter-spacing: inherit;
+  transition: color var(--fast) var(--ease);
+}
+.projectRow:hover .projectTitle button,
+.projectTitle button[aria-expanded="true"] {
+  color: var(--accent);
+}
+.line {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.key {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+.toggle {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+.panel {
+  border-top: 2px solid var(--blue);
+}
+
+/* ---------------------------------------- detail for a single project */
+.detail {
+  display: grid;
+  gap: 2rem var(--gutter);
+  padding-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+}
+.about,
+.facts {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+}
+.highlights {
+  width: 100%;
+  list-style: none;
+}
+.highlights li {
+  border-top: 1px solid var(--line);
+  padding-block: 0.625rem;
+}
+.thesisFacts {
+  display: grid;
+  gap: 1.25rem;
+}
+.thesisFacts dt {
+  font-weight: 560;
+}
+.thesisFacts dd {
+  max-width: 66ch;
+  color: var(--muted);
+}
+
+@media (min-width: 64rem) {
+  .categoryRow,
+  .projectRow {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .categoryTitle {
+    grid-column: 1 / span 5;
+  }
+  .preview {
+    grid-column: 6 / span 5;
+    grid-row: 1;
+  }
+  .count {
+    grid-column: 11 / -1;
+    justify-self: end;
+  }
+  .projectTitle {
+    grid-column: 1 / span 4;
+  }
+  .line {
+    grid-column: 5 / span 5;
+    grid-row: 1;
+  }
+  .key {
+    grid-column: 10 / span 2;
+    grid-row: 1;
+  }
+  .toggle {
+    grid-column: 12;
+  }
+  /* The thesis title is long: give it room. */
+  .projectRow[data-static="true"] .projectTitle {
+    grid-column: 1 / span 7;
+  }
+  .projectRow[data-static="true"] .line {
+    grid-column: 8 / -1;
+  }
+  .about {
+    grid-column: 1 / span 6;
+  }
+  .facts {
+    grid-column: 8 / -1;
+  }
+  .detail {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}

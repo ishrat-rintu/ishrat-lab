@@ -105,6 +105,12 @@
 .projects li[data-state="off"] {
   opacity: 0.35;
 }
+.projects a {
+  display: block;
+}
+.projects a:hover {
+  color: var(--accent);
+}
 
 @media (min-width: 48rem) {
   .category {

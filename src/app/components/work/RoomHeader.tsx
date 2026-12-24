@@ -20,9 +20,10 @@ interface RoomHeaderProps {
 export default function RoomHeader({ entry, liveLabel, titleClassName, stacked }: RoomHeaderProps) {
   return (
     <header className={stacked ? styles.stacked : styles.header}>
-      <h3 id={`${entry.slug}-title`} className={[styles.title, titleClassName].filter(Boolean).join(" ")} data-reveal="lines">
+      {/* The list above already has a heading for this project; this is its display setting. */}
+      <p id={`${entry.slug}-title`} className={[styles.title, titleClassName].filter(Boolean).join(" ")} data-reveal="lines">
         {entry.title}
-      </h3>
+      </p>
       <div className={styles.facts}>
         <p className="lead">{entry.summary}</p>
         <LayerKey used={entry.layers} />

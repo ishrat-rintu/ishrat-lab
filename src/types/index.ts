@@ -1,5 +1,12 @@
+export type ProjectCategory = "professional" | "research" | "independent" | "experiment";
+
 export interface Project {
+  /** Stable id, used in links such as /#ocmp. */
+  slug: string;
   title: string;
+  /** One line for lists. */
+  line: string;
+  category: ProjectCategory;
   description: string;
   technologies: string[];
   highlights?: string[];
@@ -9,6 +16,18 @@ export interface Project {
   archiveLink?: string;
   /** Employer the work was delivered at, so client work is not read as solo work. */
   builtAt?: string;
+}
+
+/** The undergraduate thesis. The site shows only the fields that are filled in. */
+export interface Thesis {
+  slug: string;
+  title: string;
+  /** The degree and institution it was written for. */
+  context: string;
+  method?: string;
+  hardware?: string[];
+  models?: string[];
+  results?: string;
 }
 
 export interface Experience {

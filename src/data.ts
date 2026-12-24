@@ -6,6 +6,7 @@ import {
   Certification,
   SkillCategory,
   LeadershipActivity,
+  Thesis,
 } from "@/types";
 
 export const personalInfo = {
@@ -23,7 +24,10 @@ export const personalInfo = {
 
 export const projects: Project[] = [
   {
+    slug: "restaurant",
     title: "Restaurant Management System",
+    line: "Online ordering with customer and admin dashboards.",
+    category: "independent",
     description:
       "A restaurant ordering app with separate customer and admin dashboards, card payments through Stripe and order status updates.",
     technologies: [
@@ -49,7 +53,10 @@ export const projects: Project[] = [
     liveLink: "https://food-family-restaurant.vercel.app/",
   },
   {
+    slug: "explore-ease",
     title: "Explore Ease",
+    line: "A travel planner that suggests places and estimates a budget split.",
+    category: "independent",
     description:
       "A travel planner that uses machine learning to suggest places and estimate how a trip budget splits. A four-person team project, also known as Destination Diary.",
     technologies: [
@@ -76,7 +83,10 @@ export const projects: Project[] = [
     liveLink: "https://explore-ease-travel.vercel.app/recommend",
   },
   {
+    slug: "echosphere",
     title: "The EchoSphere",
+    line: "A news app with accounts, categories and article pages.",
+    category: "independent",
     description:
       "A news web app with email and Google sign-in, password reset and category browsing.",
     technologies: [
@@ -91,28 +101,40 @@ export const projects: Project[] = [
     liveLink: "https://the-echosphere.web.app",
   },
   {
+    slug: "book-vibe",
     title: "Book Vibe",
+    line: "Browse books, read their details and leave reviews.",
+    category: "independent",
     description:
       "A React Router based library project where users can browse books, read details, and leave reviews.",
     technologies: ["React", "React Router", "CSS"],
     liveLink: "https://moonlit-llama-366fed.netlify.app/",
   },
   {
+    slug: "ratatery",
     title: "Ratatery Real Estate",
+    line: "Property listings with sign-in, built on React and Firebase.",
+    category: "independent",
     description:
       "A React Router and Firebase project showcasing real estate properties with login and registration.",
     technologies: ["React", "Firebase", "React Router", "CSS"],
     liveLink: "https://keen-sunflower-c1159d.netlify.app/",
   },
   {
+    slug: "craftopia",
     title: "Craftopia",
+    line: "A full MERN stack application.",
+    category: "independent",
     description:
       "A full MERN stack project showcasing JavaScript and modern frontend libraries.",
     technologies: ["MongoDB", "Express", "React", "Node.js"],
     githubLink: "https://github.com/ishrat-swe/Craftopia-MERN-Stack",
   },
   {
+    slug: "farrior-homes",
     title: "Farrior Homes",
+    line: "A property platform with real-time chat and Stripe payments.",
+    category: "professional",
     description:
       "A complex property selling platform with real-time communication and premium workflow features.",
     technologies: [
@@ -134,7 +156,10 @@ export const projects: Project[] = [
     builtAt: "FB International BD",
   },
   {
+    slug: "ocmp",
     title: "OCMP",
+    line: "Compliance software for UK road transport operators.",
+    category: "professional",
     description:
       "Operations and compliance software for UK road transport, connecting driver and vehicle lifecycles, operational documents and role-based workflows.",
     technologies: [
@@ -155,7 +180,10 @@ export const projects: Project[] = [
     builtAt: "FB International BD",
   },
   {
+    slug: "zilky-wipes",
     title: "Zilky Wipes",
+    line: "A wipes store run from a central admin dashboard.",
+    category: "professional",
     description:
       "A wipes selling platform with a full CRM-style management experience where admin controls the complete business workflow from a centralized dashboard.",
     technologies: ["Next.js", "NestJS", "MongoDB", "CRM Dashboard", "Stripe"],
@@ -168,7 +196,10 @@ export const projects: Project[] = [
     builtAt: "FB International BD",
   },
   {
+    slug: "prepcart",
     title: "Prepcart",
+    line: "A meal platform with AI meal generation.",
+    category: "professional",
     description:
       "A meal-focused platform with AI meal generation and intelligent recommendation capabilities integrated into the user flow.",
     technologies: ["Next.js", "NestJS", "MongoDB", "AI Integration", "OpenAI"],
@@ -181,7 +212,10 @@ export const projects: Project[] = [
     builtAt: "FB International BD",
   },
   {
+    slug: "renewably-energy",
     title: "Renewably Energy",
+    line: "An insurance-style energy platform with custom subscriptions.",
+    category: "professional",
     description:
       "An insurance-type platform with custom subscription handling and scalable service workflows for energy-related operations.",
     technologies: [
@@ -200,7 +234,10 @@ export const projects: Project[] = [
     builtAt: "FB International BD",
   },
   {
+    slug: "job-portal",
     title: "Job Portal",
+    line: "A job board with seeker, employer and admin roles.",
+    category: "independent",
     description:
       "A job platform where seekers apply, employers post openings and review applicants, and an admin approves employers.",
     technologies: ["React", "Node.js", "Express.js", "MongoDB", "JWT"],
@@ -212,7 +249,10 @@ export const projects: Project[] = [
     githubLink: "https://github.com/ishrat-swe/job-portal",
   },
   {
+    slug: "car-doctor",
     title: "Car Doctor",
+    line: "Car service booking with online payment.",
+    category: "independent",
     description:
       "An automotive service platform with booking workflows, service tracking, and payment processing.",
     technologies: [
@@ -230,7 +270,10 @@ export const projects: Project[] = [
     liveLink: "https://car-doctor-blond.vercel.app/",
   },
   {
+    slug: "tetris",
     title: "Tetris Game",
+    line: "Tetris in Python, drawn with PyOpenGL.",
+    category: "experiment",
     description:
       "A Tetris implementation in Python, drawn with PyOpenGL, with rotation, line clearing, scoring and a next-piece preview.",
     technologies: [
@@ -247,7 +290,10 @@ export const projects: Project[] = [
     // No source link for now (2026-12-25): the repository is under review.
   },
   {
+    slug: "brain-mri-segmentation",
     title: "Brain MRI Segmentation",
+    line: "A U-Net that segments brain MRI slices.",
+    category: "research",
     description:
       "Medical image analysis project using a U-Net to segment brain MRI slices.",
     technologies: [
@@ -265,7 +311,10 @@ export const projects: Project[] = [
     // No source link for now (2026-12-25): the repository is under review.
   },
   {
+    slug: "agro-care-robot",
     title: "Smart Agro-Care Robot",
+    line: "A farm robot that watches the soil and irrigates.",
+    category: "experiment",
     description:
       "A precision agriculture robot with soil monitoring, automated irrigation decisions, and remote control.",
     technologies: [
@@ -283,7 +332,10 @@ export const projects: Project[] = [
     liveLink: "https://youtu.be/blr05r-b2kI?si=DhaXwAq79BLahADR",
   },
   {
+    slug: "plant-disease-segmentation",
     title: "Plant Disease Segmentation",
+    line: "U-Net segmentation of diseased regions in plant images.",
+    category: "research",
     description:
       "U-Net-based segmentation project to isolate infected regions from plant images for agricultural diagnostics.",
     technologies: [
@@ -316,6 +368,15 @@ export const experiences: Experience[] = [
   },
 ];
 
+export const thesis: Thesis = {
+  slug: "thesis",
+  title:
+    "Developing and Executing a Programmable Advanced Machine Vision System for Industrial Product Quality Assurance",
+  context: "Undergraduate thesis for the B.Sc. in Computer Science and Engineering, BRAC University",
+  // Awaiting details from the author. Add method, hardware, models and results
+  // here; the Work section shows each one as soon as it has a value.
+};
+
 export const education: Education[] = [
   {
     degree: "B.Sc. in Computer Science and Engineering",
@@ -323,8 +384,7 @@ export const education: Education[] = [
     period: "2021 – 2025",
     location: "Dhaka, Bangladesh",
     cgpa: "3.50 / 4.00",
-    thesis:
-      "Developing a Programmable Advanced Machine Vision System for Industrial Product Quality Assurance",
+    thesis: thesis.title,
     coursework: [
       "Data Structures",
       "Algorithms",

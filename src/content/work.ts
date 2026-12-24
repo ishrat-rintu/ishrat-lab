@@ -1,7 +1,7 @@
 import type { BuildNote } from "@/app/components/ui/BuildNotes";
 import { layersFor, type LayerId } from "@/content/layers";
 import { projects } from "@/data";
-import type { Project } from "@/types";
+import type { Project, ProjectCategory } from "@/types";
 
 export type FeaturedSlug =
   | "ocmp"
@@ -14,8 +14,6 @@ export type FeaturedSlug =
 export interface FeaturedProject {
   slug: FeaturedSlug;
   title: string;
-  /** One line, for the contents index. */
-  line: string;
   /** Two sentences at most, under the room title. */
   summary: string;
   project: Project;
@@ -27,19 +25,12 @@ export interface FeaturedProject {
  * The breakdowns state only what data.ts, the public pages or the project's
  * repository show. A heading with nothing verifiable under it is left out.
  */
-const feature = (
-  slug: FeaturedSlug,
-  title: string,
-  line: string,
-  summary: string,
-  notes: BuildNote[],
-): FeaturedProject => {
-  const project = projects.find((entry) => entry.title === title);
-  if (!project) throw new Error(`data.ts has no project titled "${title}"`);
+const feature = (slug: FeaturedSlug, summary: string, notes: BuildNote[]): FeaturedProject => {
+  const project = projects.find((entry) => entry.slug === slug);
+  if (!project) throw new Error(`data.ts has no project with the slug "${slug}"`);
   return {
     slug,
-    title,
-    line,
+    title: project.title,
     summary,
     project,
     layers: layersFor(project.technologies),
@@ -47,12 +38,10 @@ const feature = (
   };
 };
 
-/** In the order they are shown. */
+/** Projects with a full layout of their own when opened. */
 export const featured: FeaturedProject[] = [
   feature(
     "ocmp",
-    "OCMP",
-    "Compliance software for UK road transport operators.",
     "A compliance workspace for haulage operators and transport managers in UK road transport.",
     [
       { label: "Problem", text: "Keeping vehicles, drivers, training, documents and deadlines in order can turn into a paperwork maze." },
@@ -70,8 +59,6 @@ export const featured: FeaturedProject[] = [
   ),
   feature(
     "farrior-homes",
-    "Farrior Homes",
-    "A property platform with real-time chat and Stripe payments.",
     "A property-selling platform with real-time chat between users and features unlocked by subscription.",
     [
       { label: "Architecture", text: "A Next.js frontend and NestJS backend on MongoDB, with Socket.IO for chat, RabbitMQ for event-driven workflows and Stripe for payments." },
@@ -79,15 +66,11 @@ export const featured: FeaturedProject[] = [
   ),
   feature(
     "prepcart",
-    "Prepcart",
-    "A meal platform with AI meal generation.",
     "AI meal generation and recommendations are part of the user flow in this meal-focused platform.",
     [{ label: "Architecture", text: "A Next.js frontend and NestJS backend on MongoDB, with OpenAI integration." }],
   ),
   feature(
     "restaurant",
-    "Restaurant Management System",
-    "Online ordering with customer and admin dashboards.",
     "Food Family is a restaurant ordering app. Customers can order from the menu and pay by card, and an admin manages the menu, orders and users.",
     [
       { label: "Solution", text: "Customers browse by category, keep a cart, pay through Stripe and leave reviews. The admin edits dishes, marks each order pending, completed or cancelled, and checks sales charts." },
@@ -101,8 +84,6 @@ export const featured: FeaturedProject[] = [
   ),
   feature(
     "explore-ease",
-    "Explore Ease",
-    "A travel planner that suggests places and estimates a budget split.",
     "A travel planner that uses machine learning to suggest places and estimate how a trip budget splits. A four-person team project, also known as Destination Diary.",
     [
       { label: "Solution", text: "The planner asks for a city, a type of place (hill, lake or historical), a budget in US dollars and a number of days. It suggests places to visit and estimates shares for accommodation, food, transport and activities." },
@@ -112,8 +93,6 @@ export const featured: FeaturedProject[] = [
   ),
   feature(
     "echosphere",
-    "The EchoSphere",
-    "A news app with accounts, categories and article pages.",
     "A news web app with a full sign-in flow: email or Google, password reset and profile updates.",
     [
       { label: "Solution", text: "Readers browse headlines by category in a three-column layout and sign in to open an article page." },
@@ -129,7 +108,30 @@ export const getFeatured = (slug: FeaturedSlug) => {
   return entry;
 };
 
-/** Every project that is not featured, in data.ts order. */
-export const moreProjects = projects.filter(
-  (project) => !featured.some((entry) => entry.title === project.title),
-);
+/** The four groups of the Work section, in the order they are listed. */
+export const CATEGORIES: { key: ProjectCategory; id: string; title: string; note: string }[] = [
+  {
+    key: "professional",
+    id: "work-professional",
+    title: "Professional projects",
+    note: "Client work built and maintained at FB International BD.",
+  },
+  {
+    key: "research",
+    id: "work-research",
+    title: "Academic and research",
+    note: "My undergraduate thesis and two image segmentation projects.",
+  },
+  {
+    key: "independent",
+    id: "work-independent",
+    title: "Independent projects",
+    note: "Web applications built outside client work.",
+  },
+  {
+    key: "experiment",
+    id: "work-experiments",
+    title: "Engineering experiments",
+    note: "A game and an agricultural robot.",
+  },
+];

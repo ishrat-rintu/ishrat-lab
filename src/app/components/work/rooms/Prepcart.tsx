@@ -15,7 +15,7 @@ export default function Prepcart() {
   }));
 
   return (
-    <article id={entry.slug} className={room.room} aria-labelledby={`${entry.slug}-title`}>
+    <article className={room.room} aria-labelledby={`${entry.slug}-title`}>
       <div className="wrap">
         <RoomHeader entry={entry} />
 

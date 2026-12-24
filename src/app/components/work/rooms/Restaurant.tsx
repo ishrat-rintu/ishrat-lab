@@ -19,13 +19,13 @@ export default function Restaurant() {
   const entry = getFeatured("restaurant");
 
   return (
-    <article id={entry.slug} className={room.room} aria-labelledby={`${entry.slug}-title`}>
+    <article className={room.room} aria-labelledby={`${entry.slug}-title`}>
       <div className="wrap">
         <RoomHeader entry={entry} titleClassName={styles.title} />
 
         <div className={styles.split}>
           <div className={styles.customer}>
-            <h4>Customer</h4>
+            <h5>Customer</h5>
             <figure data-reveal="mask">
               <Image className={styles.tabs} src={tabs} alt="Menu category tabs: salad, pizza, soup, desserts, drinks" sizes="(min-width: 64rem) 35rem, 92vw" />
               <div className={styles.cards}>
@@ -41,7 +41,7 @@ export default function Restaurant() {
           </div>
 
           <div className={styles.admin}>
-            <h4>Admin</h4>
+            <h5>Admin</h5>
             <ul>
               {ADMIN.map((item) => (
                 <li key={item} data-reveal="rise">

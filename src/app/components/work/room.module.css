@@ -1,9 +1,7 @@
-/* Shared by the six project rooms. Rooms abut: a full-width rule, no gaps. */
+/* Shared by the six project rooms, which open inside the Work list. */
 .room {
   position: relative;
-  border-top: 1px solid var(--line);
-  padding-block: clamp(5rem, 9vw, 8rem);
-  scroll-margin-top: var(--header-height);
+  padding-block: clamp(2rem, 4vw, 3rem) clamp(3.5rem, 6vw, 5rem);
 }
 .header {
   display: grid;

@@ -23,7 +23,7 @@ export default function Ocmp() {
   const entry = getFeatured("ocmp");
 
   return (
-    <article id={entry.slug} className={room.room} aria-labelledby={`${entry.slug}-title`}>
+    <article className={room.room} aria-labelledby={`${entry.slug}-title`}>
       <div className="wrap">
         <RoomHeader entry={entry} titleClassName={styles.title} />
 
@@ -49,7 +49,7 @@ export default function Ocmp() {
         </figure>
 
         <div className={styles.records} data-scrub>
-          <h4 className={styles.subheading}>Records I worked with, from drivers to operations</h4>
+          <h5 className={styles.subheading}>Records I worked with, from drivers to operations</h5>
           <ol className={styles.spine}>
             {RECORDS.map((record, index) => (
               <li key={record} style={{ "--i": index } as CSSProperties}>
@@ -60,7 +60,7 @@ export default function Ocmp() {
         </div>
 
         <div className={styles.roles}>
-          <h4 className={styles.subheading}>Three roles, each with its own permissions</h4>
+          <h5 className={styles.subheading}>Three roles, each with its own permissions</h5>
           <ul>
             {ROLES.map((role) => (
               <li key={role}>{role}</li>

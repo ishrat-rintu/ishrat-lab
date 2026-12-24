@@ -25,13 +25,13 @@ export default function EchoSphere() {
   const entry = getFeatured("echosphere");
 
   return (
-    <article id={entry.slug} className={room.room} aria-labelledby={`${entry.slug}-title`}>
+    <article className={room.room} aria-labelledby={`${entry.slug}-title`}>
       <div className="wrap">
         <div className={styles.columns}>
           <div className={styles.side}>
             <RoomHeader entry={entry} stacked />
             <div>
-              <h4 className={styles.subheading}>Categories</h4>
+              <h5 className={styles.subheading}>Categories</h5>
               <ul className={styles.categories}>
                 {CATEGORIES.map((category) => (
                   <li key={category}>{category}</li>

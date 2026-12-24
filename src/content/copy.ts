@@ -21,8 +21,7 @@ export const COPY = {
     ],
   },
   sections: {
-    work: { heading: "Selected work", text: "Six projects I've worked on: what each one does and how it is put together." },
-    more: { heading: "More work", text: "Other web applications, two image segmentation projects, a game and an agricultural robot." },
+    work: { heading: "Work", text: "Client work, research, independent builds and experiments. Open a group, then a project." },
     expertise: { heading: "What I build with", text: "Choose an underlined technology to see the projects that use it." },
     systems: { heading: "How the parts connect", text: "Pick a flow and follow one request from screen to data." },
     journey: { heading: "Work, study and service", text: "School in Bogura, computer science at BRAC University, then full-stack work at FB International BD." },

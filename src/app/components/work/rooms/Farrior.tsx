@@ -17,7 +17,7 @@ export default function Farrior() {
   const entry = getFeatured("farrior-homes");
 
   return (
-    <article id={entry.slug} className={room.room} aria-labelledby={`${entry.slug}-title`}>
+    <article className={room.room} aria-labelledby={`${entry.slug}-title`}>
       <div className="wrap">
         <RoomHeader entry={entry} />
 
