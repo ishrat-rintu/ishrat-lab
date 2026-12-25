@@ -1,7 +1,8 @@
 /*
  * The hero assembly in three.js. Everything that moves is a pure function of the
  * scroll progress and the pointer, frames are drawn only when one of those
- * changes, and everything created here is disposed.
+ * changes, and everything created here is disposed. It touches no DOM, so it can
+ * run in a worker (scene.worker.ts) or on the main thread.
  */
 import {
   BoxGeometry,
@@ -36,7 +37,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import { blastedTexture, brushedTexture, createStudioEnvironment, random } from "@/lib/three/studio";
+import { blastedTexture, brushedTexture, createStudioEnvironment, makeCanvas, random } from "@/lib/three/studio";
 import {
   CAMERA_DISTANCE as D,
   CHANNELS,
@@ -69,6 +70,8 @@ export interface Box {
 export interface Frames {
   width: number;
   height: number;
+  /** Device pixel ratio of the screen. */
+  dpr: number;
   rest: Box;
   exploded: Box;
 }
@@ -89,7 +92,7 @@ export interface HeroScene {
   dispose(): void;
 }
 
-interface Options {
+export interface SceneOptions {
   compact: boolean;
   finePointer: boolean;
   /** Where each plate's label belongs on screen, after every frame. */
@@ -112,7 +115,7 @@ const damp = (from: number, to: number, rate: number, dt: number) =>
 /** When the request reaches each plate, in scroll progress. */
 const ARRIVAL = [0.56, 0.615, 0.67, 0.725, 0.78];
 
-export function createHeroScene(host: HTMLElement, options: Options): HeroScene {
+export function createHeroScene(canvas: HTMLCanvasElement | OffscreenCanvas, options: SceneOptions): HeroScene {
   const curveSegments = options.compact ? 6 : 10;
   const owned: { dispose(): void }[] = [];
   const own = <T extends { dispose(): void }>(resource: T) => {
@@ -120,15 +123,12 @@ export function createHeroScene(host: HTMLElement, options: Options): HeroScene 
     return resource;
   };
 
-  const canvas = document.createElement("canvas");
-  canvas.setAttribute("aria-hidden", "true");
   const renderer = new WebGLRenderer({
     canvas,
     antialias: true,
     alpha: true,
     powerPreference: "high-performance",
   });
-  host.append(canvas);
   renderer.toneMapping = NeutralToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
@@ -419,9 +419,8 @@ export function createHeroScene(host: HTMLElement, options: Options): HeroScene 
   assembly.add(conduit, bead, glow);
 
   /* ---------------------------------------------------------------- floor */
-  const shadowCanvas = document.createElement("canvas");
-  shadowCanvas.width = shadowCanvas.height = 128;
-  const paint = shadowCanvas.getContext("2d");
+  const shadowCanvas = makeCanvas(128);
+  const paint = shadowCanvas.getContext("2d") as CanvasRenderingContext2D | null;
   if (paint) {
     const gradient = paint.createRadialGradient(64, 64, 4, 64, 64, 62);
     gradient.addColorStop(0, "rgba(0,0,0,0.85)");
@@ -653,8 +652,9 @@ export function createHeroScene(host: HTMLElement, options: Options): HeroScene 
 
   // A slow drift of the studio lights while the hero rests, on desktop only.
   const idle = options.finePointer
-    ? window.setInterval(() => {
-        if (target < 0.04 && !document.hidden) invalidate();
+    ? self.setInterval(() => {
+        // In a worker there is no document, and hidden tabs get no frames anyway.
+        if (target < 0.04 && !(typeof document !== "undefined" && document.hidden)) invalidate();
       }, 50)
     : 0;
 
@@ -672,8 +672,9 @@ export function createHeroScene(host: HTMLElement, options: Options): HeroScene 
     options.onContext(false);
     invalidate();
   };
-  canvas.addEventListener("webglcontextlost", onLost);
-  canvas.addEventListener("webglcontextrestored", onRestored);
+  const events: EventTarget = canvas;
+  events.addEventListener("webglcontextlost", onLost);
+  events.addEventListener("webglcontextrestored", onRestored);
 
   let resolveReady = () => {};
   let rejectReady: (reason: unknown) => void = () => {};
@@ -690,7 +691,7 @@ export function createHeroScene(host: HTMLElement, options: Options): HeroScene 
       frames = next;
       const limit = options.compact ? 1.5 : 1.75;
       const area = Math.sqrt(3.7e6 / Math.max(1, next.width * next.height));
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, limit, Math.max(1, area)));
+      renderer.setPixelRatio(Math.min(next.dpr, limit, Math.max(1, area)));
       renderer.setSize(next.width, next.height, false);
       if (!compiling) {
         // Compile shaders off the main path, then draw the first frame.
@@ -732,15 +733,14 @@ export function createHeroScene(host: HTMLElement, options: Options): HeroScene 
     dispose() {
       disposed = true;
       cancelAnimationFrame(request);
-      window.clearInterval(idle);
-      canvas.removeEventListener("webglcontextlost", onLost);
-      canvas.removeEventListener("webglcontextrestored", onRestored);
+      self.clearInterval(idle);
+      events.removeEventListener("webglcontextlost", onLost);
+      events.removeEventListener("webglcontextrestored", onRestored);
       owned.forEach((resource) => resource.dispose());
       environment.dispose();
       key.shadow.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
-      canvas.remove();
     },
   };
 }

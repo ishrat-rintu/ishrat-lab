@@ -103,6 +103,7 @@ export default function HeroStage({ children }: { children: ReactNode }) {
       scene.setFrames({
         width,
         height,
+        dpr: window.devicePixelRatio || 1,
         rest: {
           x: frameBox.left - stageBox.left,
           y: frameBox.top - stageBox.top,
@@ -182,9 +183,9 @@ export default function HeroStage({ children }: { children: ReactNode }) {
 
     const cancelIdle = whenIdle(async () => {
       try {
-        const { createHeroScene } = await import("./scene");
+        const { mountHeroScene } = await import("./mount");
         if (cancelled) return;
-        scene = createHeroScene(host, {
+        const mounted = await mountHeroScene(host, {
           compact: !fine || window.innerWidth < 768,
           finePointer: fine,
           onFrame,
@@ -192,6 +193,11 @@ export default function HeroStage({ children }: { children: ReactNode }) {
             section.dataset.state = lost ? "" : "live";
           },
         });
+        if (cancelled) {
+          mounted.dispose();
+          return;
+        }
+        scene = mounted;
         measure();
         scene.setProgress(progress, true);
         await scene.ready;

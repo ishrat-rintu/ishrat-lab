@@ -28,10 +28,17 @@ export function random(seed: number) {
   };
 }
 
-function canvasTexture(size: number, paint: (context: CanvasRenderingContext2D) => void) {
+/** A square 2D drawing surface, on the page or inside a worker. */
+export function makeCanvas(size: number): HTMLCanvasElement | OffscreenCanvas {
+  if (typeof document === "undefined") return new OffscreenCanvas(size, size);
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
-  const context = canvas.getContext("2d");
+  return canvas;
+}
+
+function canvasTexture(size: number, paint: (context: CanvasRenderingContext2D) => void) {
+  const canvas = makeCanvas(size);
+  const context = canvas.getContext("2d") as CanvasRenderingContext2D | null;
   if (context) paint(context);
   const texture = new CanvasTexture(canvas);
   texture.wrapS = texture.wrapT = RepeatWrapping;
