@@ -42,9 +42,15 @@ form reports that the email service is not configured. For Gmail, use an app pas
 
 ## Deploying
 
-The site is static apart from the contact route, so it fits Vercel's free plan: import the
-repository and add the `EMAIL_*` variables. Point the domain at the new project only when the
-preview has been checked.
+The site is static apart from the contact route, so it fits Vercel's free plan.
+
+1. In the Vercel account that should own the site, import this repository. No build settings
+   need changing.
+2. Add the `EMAIL_*` variables.
+3. Check the deployment's own `vercel.app` address: send a message through the form, then open
+   `/robots.txt` and `/sitemap.xml`.
+4. Only then move the domain (with and without `www`): remove it from the old project and add it
+   to the new one. Keep the old project for a while, so the domain can be moved back.
 
 ## Notes
 
