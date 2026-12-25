@@ -60,7 +60,7 @@ export default function Board({ categories, projects }: BoardProps) {
         ))}
       </div>
 
-      <aside className={styles.projects} aria-label="Projects">
+      <div className={styles.projects} role="group" aria-label="Projects">
         <p className={styles.summary} aria-live="polite">
           {summary || `${projects.length} projects`}
         </p>
@@ -74,7 +74,7 @@ export default function Board({ categories, projects }: BoardProps) {
             </li>
           ))}
         </ul>
-      </aside>
+      </div>
     </div>
   );
 }

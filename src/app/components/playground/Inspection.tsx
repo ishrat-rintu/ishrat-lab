@@ -71,7 +71,7 @@ export default function Inspection() {
           <button type="button" className="btn btn-solid" onClick={() => setPart((n) => n + 1)}>
             Next part
           </button>
-          <button type="button" className="btn btn-line" aria-pressed={showMask} onClick={() => setShowMask(!showMask)}>
+          <button type="button" className="btn btn-line" onClick={() => setShowMask(!showMask)}>
             {showMask ? "Show the part" : "Show the threshold mask"}
           </button>
           <label className={styles.range}>
