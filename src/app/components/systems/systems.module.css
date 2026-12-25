@@ -177,6 +177,13 @@
 .node[aria-pressed="true"] > rect {
   fill: var(--blue);
 }
+/* The selected box is blue in both themes, so what sits on it stays light. */
+.node[aria-pressed="true"] > text {
+  fill: var(--off-white);
+}
+.node[aria-pressed="true"] ~ .tables path {
+  stroke: var(--off-white);
+}
 .node:focus-visible > rect {
   stroke: var(--focus);
   stroke-width: 3.5;
