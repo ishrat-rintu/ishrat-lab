@@ -62,7 +62,8 @@
 .categoryRow:has(button:focus-visible),
 .projectRow:has(button:focus-visible) {
   outline: 2px solid var(--focus);
-  outline-offset: -2px;
+  /* Outside the row, so the ring clears the first letter of the title. */
+  outline-offset: 0.375rem;
 }
 
 .categoryRow {
