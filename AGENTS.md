@@ -1,3 +1,8 @@
+## Start here
+
+Read [context.md](context.md) before doing anything in this repository. It records the project's state,
+the owner's requirements, the security rules and the pending work.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
