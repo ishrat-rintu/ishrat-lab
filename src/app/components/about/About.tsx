@@ -37,7 +37,8 @@ export default function About() {
                 alt={personalInfo.name}
                 width={682}
                 height={712}
-                sizes="(min-width: 64rem) 30rem, 90vw"
+                // Cropped to 4:5, so it needs about 1.2 times the box's width.
+                sizes="(min-width: 26.25rem) 28.5rem, calc(120vw - 3rem)"
               />
             </div>
           </div>

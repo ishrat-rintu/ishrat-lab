@@ -61,9 +61,9 @@ export default function Diagram() {
 
   const part = (node: SystemNode, layout: Layout) => {
     const [x, y, w, h] = node[layout];
-    return (
+    const database = node.id === "database";
+    const button = (
       <g
-        key={node.id}
         role="button"
         tabIndex={0}
         aria-pressed={selected === node.id}
@@ -79,13 +79,9 @@ export default function Diagram() {
         }}
       >
         <rect x={x} y={y} width={w} height={h} rx="3" />
-        {node.id === "database" ? (
-          <Tables name={node.name} box={node[layout]} />
-        ) : (
-          <text x={x + w / 2} y={y + h / 2}>
-            {node.name}
-          </text>
-        )}
+        <text x={x + w * (database ? 0.23 : 0.5)} y={y + h * (database ? 0.17 : 0.5)}>
+          {node.name}
+        </text>
         {refused === node.id ? (
           <g className={styles.refused}>
             <rect x={x + w - 34} y={y - 13} width="44" height="26" rx="2" />
@@ -94,6 +90,13 @@ export default function Diagram() {
             </text>
           </g>
         ) : null}
+      </g>
+    );
+    // The tables sit beside the button, not in it, so its name matches its label.
+    return (
+      <g key={node.id}>
+        {button}
+        {database ? <Tables box={node[layout]} lit={lit.has(node.id)} /> : null}
       </g>
     );
   };
@@ -239,34 +242,28 @@ export default function Diagram() {
   );
 }
 
+/** The tables drawn inside the database node; the first is the one the rest point to. */
+const TABLES = ["users", "roles", "records", "payments"] as const;
+
 /** The database drawn with the tables a request touches and how they relate. */
-function Tables({ name, box: [x, y, w, h] }: { name: string; box: readonly [number, number, number, number] }) {
+function Tables({ box: [x, y, w, h], lit }: { box: readonly [number, number, number, number]; lit: boolean }) {
   const table = (left: number, top: number, width: number) => ({ x: x + w * left, y: y + h * top, width: w * width, height: 28 });
   const users = table(0.06, 0.47, 0.34);
-  const others = [
-    { name: "roles", ...table(0.56, 0.25, 0.38) },
-    { name: "records", ...table(0.56, 0.5, 0.38) },
-    { name: "payments", ...table(0.56, 0.75, 0.38) },
-  ];
+  const others = [0.25, 0.5, 0.75].map((top, i) => ({ name: TABLES[i + 1], ...table(0.56, top, 0.38) }));
 
   return (
-    <>
-      <text x={x + w * 0.23} y={y + h * 0.17}>
-        {name}
-      </text>
-      <g className={styles.tables}>
-        {others.map((other) => (
-          <path key={other.name} d={`M${users.x + users.width} ${users.y + 14}L${other.x} ${other.y + 14}`} />
-        ))}
-        {[{ name: "users", ...users }, ...others].map((item) => (
-          <g key={item.name}>
-            <rect x={item.x} y={item.y} width={item.width} height={item.height} />
-            <text x={item.x + item.width / 2} y={item.y + 14}>
-              {item.name}
-            </text>
-          </g>
-        ))}
-      </g>
-    </>
+    <g className={styles.tables} data-on={lit || undefined} role="img" aria-label={`Tables: ${TABLES.join(", ")}`}>
+      {others.map((other) => (
+        <path key={other.name} d={`M${users.x + users.width} ${users.y + 14}L${other.x} ${other.y + 14}`} />
+      ))}
+      {[{ name: TABLES[0], ...users }, ...others].map((item) => (
+        <g key={item.name}>
+          <rect x={item.x} y={item.y} width={item.width} height={item.height} />
+          <text x={item.x + item.width / 2} y={item.y + 14}>
+            {item.name}
+          </text>
+        </g>
+      ))}
+    </g>
   );
 }

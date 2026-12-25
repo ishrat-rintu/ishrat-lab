@@ -182,6 +182,9 @@
   stroke-width: 3.5;
 }
 
+.tables {
+  pointer-events: none;
+}
 .tables rect {
   fill: var(--bg);
   stroke: var(--line);
@@ -191,8 +194,15 @@
   stroke: var(--muted);
 }
 .tables text {
+  fill: var(--muted);
   font-size: 14px;
   font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+  transition: fill var(--medium) var(--ease);
+}
+.tables[data-on] text {
+  fill: var(--fg);
 }
 
 .refused rect {
