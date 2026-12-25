@@ -88,3 +88,27 @@ Made during the redesign, so that every claim matches a public page or repositor
 | 3D | Both canvases load; no console errors |
 | Images and in-page links | None broken |
 | Horizontal overflow at 1440 px | None |
+
+## Testing after the changes
+
+Run on 2026-12-25 against a local production build.
+
+| Check | Result |
+|---|---|
+| Types, lint, build | Pass |
+| Chrome, desktop and phone emulation | Sections, explorer categories and project panels, filters, expertise board, system flows, record rows, the three experiments, contact form, theme switch, mobile menu and 404 page work; no console errors |
+| Safari engine (Playwright WebKit 26.5, desktop and iPhone 14 profile) | Hero drawn in a worker, explorer, expertise, diagram, experiments, form validation, theme and mobile menu work; no console errors |
+| Firefox | Not tested: the test build would not start on this machine |
+| Widths 320, 768 and 1024 px | No horizontal scroll. Fixed: the menu button was cut off at 320 px |
+| Fallbacks | Reduced motion, WebGL off and data saver show the drawn hero; no OffscreenCanvas or a blocked worker draws it on the main thread |
+| Accessibility (axe, both themes, 390 and 1440 px) | No violations, including with panels open |
+| Labels inside drawings, both themes | Fixed: a selected diagram box had dark text on blue in the light theme (2.06:1). All 154 labels are now at least 4.5:1 |
+| Keyboard | Visible focus in a logical order; flow tabs take arrow keys; diagram boxes take Enter and Space; Escape closes the menu |
+| Outbound links | 17 of 17 answer 200 (LinkedIn may answer with a sign-in page) |
+| Search and sharing | Title, description, canonical, share image, structured data, sitemap, robots, one `h1` |
+| `next dev` | One hero canvas and worker under Strict Mode; no console errors |
+| Lighthouse 12.8, desktop | Performance, accessibility, best practices and SEO: 100 |
+| Lighthouse 12.8, mobile | Accessibility, best practices and SEO: 100. Performance 87, 88 and 94 over three runs, so the target of 90 is not met reliably; what remains is React start-up and motion set-up on a throttled processor |
+
+Not tested: physical phones, the site as hosted on Vercel, and email delivery (needs the mail
+settings).
