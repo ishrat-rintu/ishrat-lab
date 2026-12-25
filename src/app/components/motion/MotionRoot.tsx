@@ -189,7 +189,10 @@ export default function MotionRoot() {
 
     // Expanding a <details>, or a project in the Work list, moves everything below it.
     let frame = 0;
-    const onToggle = () => {
+    const onToggle = (event: Event) => {
+      // The menu dialog moves nothing below it, and refreshing as it closes would
+      // cancel the scroll its link has just started.
+      if (event.target instanceof HTMLDialogElement) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     };
