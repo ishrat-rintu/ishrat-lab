@@ -202,7 +202,7 @@ export default function Diagram() {
       </div>
 
       <div className={styles.grid}>
-        <div className={styles.plan}>
+        <div className={styles.plan} data-quiet>
           {drawing("wide")}
           {drawing("narrow")}
           <p className="note">An illustrative concept of how such parts connect, not one production system.</p>

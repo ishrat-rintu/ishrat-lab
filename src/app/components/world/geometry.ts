@@ -1,8 +1,10 @@
 /*
- * The hero's space, shared by the server-rendered drawings and the 3D scene so
- * the two register exactly. Five screen-shaped frames recede into depth, one per
- * layer, front to back. Five lanes of flow pass through them: lane k arrives
- * tangled and leaves frame k in order. +y is up, +z is towards the viewer.
+ * The one space the page moves through, shared by the server-rendered drawings
+ * and the 3D scene so the two register exactly. Five screen-shaped frames recede
+ * into depth, one per layer, front to back. Five lanes of flow pass through them:
+ * lane k arrives tangled and leaves frame k in order. Past the last frame the
+ * lanes run on, through a doorway at each section of the page.
+ * +y is up, +z is towards the viewer.
  */
 
 export type Vec3 = readonly [number, number, number];
@@ -17,7 +19,25 @@ export const FRAME = { halfW: 2.4, halfH: 1.5, beam: 0.13, depth: 0.22 } as cons
 export const FRAME_Z = [0, -3.6, -7.2, -10.8, -14.4] as const;
 export const LANE_Y = [1, 0.5, 0, -0.5, -1] as const;
 export const LANE_HALF_W = 1.85;
-export const FLOW_Z = { near: 6.5, far: -25 } as const;
+export const FLOW_Z = { near: 6.5, far: -68 } as const;
+export const FLOOR_Y = -(FRAME.halfH + FRAME.beam) - 0.01;
+/** The line along the floor that the request travels. */
+export const REQUEST_X = -1.2;
+
+/**
+ * Doorways past the layers: one at each section boundary and a last one the page
+ * comes to rest in front of. Each stands on the floor, and its proportion
+ * announces the room behind it.
+ */
+export const DOORS = [
+  { z: -21, halfW: 3, halfH: 1.55 }, // into Work: wider
+  { z: -27, halfW: 2.1, halfH: 2.15 }, // into Expertise: taller
+  { z: -33, halfW: 3.2, halfH: 1.4 }, // into Systems: broad and low
+  { z: -39, halfW: 1.8, halfH: 1.9 }, // into Record: narrow
+  { z: -45, halfW: 2.7, halfH: 1.75 }, // into Playground
+  { z: -51, halfW: 2.3, halfH: 1.55 }, // into Contact
+  { z: -60, halfW: 2.9, halfH: 1.8 }, // the last one
+] as const;
 
 /** Per lane: the four phases that give each one its own way of being tangled. */
 export const PHASES = [
@@ -59,12 +79,15 @@ export function walkAt(progress: number) {
 /** The layer the walk is reading, or -1 before and after it. */
 export const layerAt = (progress: number) => (progress < 0.15 || progress > 0.7 ? -1 : Math.round(walkAt(progress)));
 
+/** How far the sheet that becomes About has come forward, 0 to 1. */
+export const riseAt = (progress: number) => smooth(0.83, 0.965, progress);
+
 /** 0 while a lane is still tangled, 1 once its own frame has put it in order. */
 export const orderAt = (lane: number, z: number) => 1 - smooth(FRAME_Z[lane] - 1.4, FRAME_Z[lane] + 1.2, z);
 
 /**
  * Where the line at `x` of a lane is, at depth `z` and time `t`. The scene's
- * vertex shader repeats this arithmetic: change both together.
+ * vertex shader (shaders.ts) repeats this arithmetic: change both together.
  */
 export function flow(lane: number, x: number, z: number, t = 0): Vec3 {
   const [p1, p2, p3, p4] = PHASES[lane];
@@ -109,13 +132,15 @@ export function projector({ position, target }: View) {
   };
 }
 
-/** The outer corners of every frame: what a view is fitted around. */
-export const FRAME_CORNERS: readonly Vec3[] = FRAME_Z.flatMap((z) =>
+/** The outer corners of a frame at depth `z`. */
+export const cornersAt = (z: number): Vec3[] =>
   [-1, 1].flatMap((sx) =>
     [-1, 1].flatMap((sy) =>
       [-1, 1].map(
         (sz): Vec3 => [sx * (FRAME.halfW + FRAME.beam), sy * (FRAME.halfH + FRAME.beam), z + (sz * FRAME.depth) / 2],
       ),
     ),
-  ),
-);
+  );
+
+/** The outer corners of every layer frame: what a view is fitted around. */
+export const FRAME_CORNERS: readonly Vec3[] = FRAME_Z.flatMap(cornersAt);

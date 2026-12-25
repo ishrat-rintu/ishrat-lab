@@ -147,7 +147,7 @@ export default function Journey() {
           </div>
         </div>
 
-        <div className={styles.rows}>
+        <div className={styles.rows} data-quiet>
           {ENTRIES.map((entry) => (
             <details key={entry.title} className={styles.row} data-kind={entry.kind}>
               <summary>

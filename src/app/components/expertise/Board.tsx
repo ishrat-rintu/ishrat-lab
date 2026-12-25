@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { lightLayers } from "@/app/components/world/events";
+import { layersFor } from "@/content/layers";
 import styles from "./expertise.module.css";
 
 export interface Category {
@@ -20,6 +22,10 @@ export default function Board({ categories, projects }: BoardProps) {
     .find((category) => category.name === chosen?.category)
     ?.items.find((item) => item.name === chosen?.name);
   const count = active?.projects.length ?? 0;
+
+  useEffect(() => {
+    lightLayers("expertise", chosen ? layersFor([chosen.name]) : []);
+  }, [chosen]);
   const summary = active ? `${active.name}: used in ${count} ${count === 1 ? "project" : "projects"}` : "";
 
   return (

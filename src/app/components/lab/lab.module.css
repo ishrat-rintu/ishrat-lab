@@ -6,6 +6,7 @@
   position: relative;
   aspect-ratio: 2 / 1;
   border-block: 1px solid var(--line);
+  background: var(--bg);
 }
 .drawn {
   position: absolute;

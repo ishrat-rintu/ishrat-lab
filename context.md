@@ -16,8 +16,8 @@ work, skills and record, and takes contact messages. Public address: https://www
 | Where | What it is |
 |---|---|
 | https://github.com/ishrat-rintu/ishrat-lab | This repository. Public. |
-| Branch `test` | The current working state. Continue here. |
-| Branch `main` | The state before this handover (`3b7d2ed`). |
+| Branch `test` | Where work is done. Continue here. |
+| Branch `main` | The default branch. Holds the B + C build (2026-12-25). Merge `test` into it only when the owner asks. |
 | `ishrat-swe/Ishrat-Portfolio` | The old repository. Never push to it or change it. The live site still runs from it; nothing from this repository is deployed. |
 
 ## 3. Set up a fresh clone
@@ -26,7 +26,8 @@ work, skills and record, and takes contact messages. Public address: https://www
 git clone -b test https://github.com/ishrat-rintu/ishrat-lab.git
 cd ishrat-lab
 
-# Local Git settings are not cloned. Set them before committing or pushing.
+# Local Git settings are not cloned. Set them before committing or pushing: without them a commit
+# can carry a personal email address into this public repository.
 git config user.name "ishrat-rintu"
 git config user.email "355642024+ishrat-rintu@users.noreply.github.com"
 git config credential.https://github.com.helper ""
@@ -61,7 +62,8 @@ APIs (see `AGENTS.md`).
 | `src/data.ts` | Facts: projects, experience, education, skills, awards |
 | `src/content/` | `copy.ts` (prose), `work.ts` (groups and featured write-ups), `site.ts`, `layers.ts`, `playground.ts` |
 | `src/app/api/contact/route.ts` | The one server route |
-| `src/lib/` | Media-query and WebGL helpers, 3D studio lighting |
+| `src/app/components/world/` | The 3D space: geometry, camera journey, shaders, scene, worker |
+| `src/lib/` | Media-query and WebGL helpers, 3D studio lighting (pin field) |
 | `docs/` | Design system, preservation checklist, hero study, old-folder archive |
 
 Components are server components by default; `"use client"` only where there is real interaction.
@@ -72,13 +74,14 @@ Page order: Hero, About, Work, Expertise, Systems, Record, Playground, Contact.
 
 - **Header.** Fixed; an underline follows the current section; the name appears after the hero;
   light/dark switch; mobile menu in a dialog.
-- **Hero** (current version, to be replaced: see section 8). Headline "I build interfaces, and what
-  they stand on.", name, title, location, GitHub, LinkedIn, résumé download, "View the work" and
-  "Get in touch". On scroll, a pinned stage opens a 3D machined assembly into five layers
-  (Interface, API, Real-time and events, Data, Intelligence) as a request travels through them;
-  the last sheet becomes the background of About. The 3D runs in a Web Worker (OffscreenCanvas)
-  with a main-thread fallback. A server-rendered SVG drawing is the first paint and the view
-  without JavaScript or WebGL, on data saver, with reduced motion and on short screens.
+- **Hero** (direction B + C, see section 8). Headline "I build interfaces, and what they stand
+  on.", name, title, location, GitHub, LinkedIn, résumé download, "View the work" and "Get in
+  touch". On scroll, a pinned stage walks through five frames, one per layer (Interface, API,
+  Real-time and events, Data, Intelligence), pulls out to show the whole system, and hands off
+  into About. A server-rendered SVG drawing is the first paint and the view without JavaScript
+  or WebGL, on data saver, with reduced motion and on short screens.
+- **The space behind the page.** One 3D canvas behind the home page: each section is a room
+  further into the same space, and it steps back behind text. See `docs/design-system.md`.
 - **About.** Statement, portrait, facts, three working principles.
 - **Work.** Compact explorer (section 9) with layer filters. Links such as `/#ocmp` and
   `/#work-research` open the matching group and project. Six projects have their own layouts with
@@ -103,7 +106,7 @@ Page order: Hero, About, Work, Expertise, Systems, Record, Playground, Contact.
 - **Contact.** Email with copy button, form, time in Dhaka, GitHub, LinkedIn. The route accepts
   JSON only, checks and limits each field, escapes HTML and has a hidden spam field. It has no
   rate limit.
-- **Footer and 404 page.** A drawing of the assembly. Footer line: "Thoughtfully built with
+- **Footer and 404 page.** The five frames, drawn small. Footer line: "Thoughtfully built with
   Next.js & a little curiosity."
 - **Throughout.** Light and dark themes (follows the system and remembers the choice; hero, footer
   and 404 stay dark). Page motion is declared with data attributes and run by
@@ -144,24 +147,15 @@ before the choice, so it still shows all four and a different recommendation.
   into About. Matte grey frames, thin white light, the active layer blue, soft fall-off into
   darkness. Risk: too quiet.
 
-**Plan given to the owner** (not yet built, open to their changes):
+**Built** (2026-12-25), then committed to `test` and `main` at the owner's request:
 
-- The frames come from C. From B come lanes of fine streamlines that arrive tangled and leave each
-  frame combed straight, so five ordered planes remain. No glass, bloom or particles.
-- Keep the headline, pinned scrolling, worker rendering, drawn fallback and hand-off into About.
-- Camera: a three-quarter view at rest with the tangle entering on the left; turn onto the axis;
-  stop at each frame; pull out to show the whole system (from above on upright screens); then the
-  About sheet rises.
-- A rail along the bottom names the layers and marks the current one.
-- Any ambient drift settles a few seconds after the last input.
-
-**Progress:** only `src/app/components/hero/geometry.ts` exists. It holds frame and lane sizes,
-camera views, the scroll timeline (`walkAt`, `layerAt`), the streamline function (`flow`) and a
-projection helper. Nothing imports it yet, and the composition has not been looked at.
-
-**Next steps:** draw those views and tune the composition; rewrite `scene.ts` (the vertex shader
-must repeat `flow()`), then `Drawing.tsx`, `HeroStage.tsx` and `hero.module.css`; then replace the
-footer and 404 drawings and the share image. Show the owner screenshots early.
+- The frames come from C; from B, lanes of streamlines that arrive tangled and leave each frame
+  combed straight. Translucency is in the streams only: no glass frames, bloom or particles.
+- Camera: a three-quarter view at rest; turn onto the axis; stop at each frame; pull out to show
+  the whole system (from above on upright screens); then the About sheet rises.
+- Beyond the plan, the owner asked for the journey to continue through the whole page, so every
+  section after the hero is a room further in (`world/journey.ts`).
+- The old machined assembly and its dimensions (`hero/spec.ts`) were removed.
 
 ## 9. Work section requirements
 
@@ -202,24 +196,20 @@ Keep the Systems section. Keep the original interactive experience near the bott
 
 ## 12. Status
 
-**Checked on `main`** (2026-12-25): types, lint and build pass; explorer, playground, theme,
-contact form validation, mobile menu and 404 work; Chrome and the Safari engine on desktop and
-phone; hero fallbacks; automated accessibility check with no violations; keyboard use; outbound
-links; search metadata. Lighthouse desktop 100 in all four. Mobile: accessibility, best practices
-and SEO 100; performance 87 to 94, so 90+ is not reliably met. Details in
-`docs/migration-checklist.md`.
+**Checked on the B + C build** (2026-12-25, local production build): types, lint and build pass;
+Chrome on desktop, tablet and phone emulation and the Safari engine on desktop and phone with no
+console errors; explorer, playground, theme, contact form validation, keyboard use, mobile menu
+and 404 work; the fallbacks show the drawn hero; no text loses its contrast to the 3D; automated
+accessibility check with no real violations. Lighthouse accessibility, best practices and SEO are
+100 on desktop and mobile. Performance is 93 on mobile (three runs) and 100 on desktop in seven of
+eight runs (81 in the first, cold run). Details in `docs/migration-checklist.md`.
 
-**Not tested:** Firefox, physical phones, hosting on Vercel, email delivery.
-
-**Known issues**
-- The hero is still the old assembly. The share image, footer and 404 drawings and parts of
-  `docs/` describe it.
-- Mobile performance sometimes falls just short of 90.
+**Not tested:** Firefox, physical phones, low-end graphics hardware, hosting on Vercel, email
+delivery.
 
 **Pending**
-1. Build the B + C hero, run all checks again and update `docs/`.
-2. Deploy: needs the owner's Vercel account and approval, then the domain move (`README.md`).
-3. Questions the owner has not answered yet:
+1. Deploy: needs the owner's Vercel account and approval, then the domain move (`README.md`).
+2. Questions the owner has not answered yet:
    - Is the project grouping in section 9 right?
    - `data.ts` says "FB International BD"; one instruction said "Facebook International". Which?
    - Sources disagree on the CGPA and on the end date of the job. Which values are right?
