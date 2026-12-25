@@ -71,6 +71,7 @@ Rules separate real things only. Breakpoints: 48rem, 64rem, 80rem.
 - One ease: `--ease` (CSS) / `power3.out` (GSAP).
 - Page reveals are declared with data attributes and run by `components/motion/MotionRoot.tsx`
   (`data-reveal="lines|rise|mask|rule"`, `data-parallax`, `data-magnetic`). Headings reveal once.
+  GSAP is fetched after the first paint, so it never delays it.
 - The one pinned sequence is the hero: CSS `position: sticky` inside a tall wrapper. No scroll
   hijacking, no smooth-scroll library. OCMP and Farrior Homes draw a line as they are scrolled
   past (`data-scrub`).
@@ -86,6 +87,10 @@ Rules separate real things only. Breakpoints: 48rem, 64rem, 80rem.
   lighting is a procedural PMREM environment, nothing is fetched at runtime.
 - A 3D canvas is loaded only after the page is idle (hero) or near the viewport (pin field),
   renders on demand, stops off screen, caps DPR at 1.75 and disposes what it creates.
+- The hero scene is built and drawn in a Web Worker (`hero/mount.ts` starts
+  `hero/scene.worker.ts`), so building it never blocks the page. Browsers that cannot draw
+  WebGL into an OffscreenCanvas build it on the main thread. Keep `hero/scene.ts` free of DOM
+  access so it works in both places.
 - Each 3D canvas has an SVG drawing with the same silhouette behind it. The hero's is
   server-rendered and is what no-JavaScript, no-WebGL, data-saver and reduced-motion visitors
   see; the pin field shows its own without WebGL or on data saver, and does not animate for
