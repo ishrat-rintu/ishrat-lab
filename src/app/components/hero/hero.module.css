@@ -1,13 +1,14 @@
 /*
- * The server renders the unpinned layout: one screen, then the exploded drawing.
- * With scripting and motion allowed, the media query below turns it into a pinned
- * stage, so there is no layout shift when JavaScript arrives.
+ * The server renders the unpinned layout: one screen, then the drawing of the
+ * whole system. With scripting and motion allowed, the media query below turns it
+ * into a pinned stage, so there is no layout shift when JavaScript arrives.
  */
 .hero {
   position: relative;
 }
 .stage {
   position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--header-height) minmax(0, 1fr) auto auto;
@@ -16,23 +17,30 @@
   overflow: clip;
 }
 
-.sheet {
+/* Under the stage and under the 3D space: only the walk's last step shows it. */
+.ground {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  display: none;
+}
+.sheet {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 36rem;
   background: var(--sheet);
   visibility: hidden;
 }
+
 .frame {
   position: relative;
-  z-index: 2;
   grid-row: 2;
   grid-column: 1;
   justify-self: center;
-  width: min(58vw, 100% - 2 * var(--page-margin));
+  width: min(62vw, 100% - 2 * var(--page-margin));
   min-height: 0;
-  /* Clear of the header, including the drawing's own dimension line. */
-  margin-top: 2.75rem;
+  /* Clear of the header. */
+  margin-top: 1.5rem;
   opacity: var(--fade, 1);
 }
 .rest {
@@ -42,45 +50,28 @@
   overflow: visible;
 }
 .rest *,
-.exploded * {
+.system * {
   vector-effect: non-scaling-stroke;
-}
-.canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-}
-.canvas canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.hero[data-state="live"] .canvas {
-  opacity: var(--fade, 1);
 }
 .hero[data-state="live"] .rest {
   opacity: 0;
 }
 
-/* Keeps the type readable where it crosses the part. */
+/* Keeps the type readable where it crosses the space. */
 .scrim {
   position: absolute;
   inset: 0;
-  z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    transparent 55%,
-    rgb(19 20 22 / 0.62) 72%,
-    rgb(19 20 22 / 0.94) 90%
+    transparent 48%,
+    rgb(19 20 22 / 0.66) 66%,
+    rgb(19 20 22 / 0.93) 86%
   );
 }
 
 .headline {
   position: relative;
-  z-index: 3;
   grid-row: 3;
   width: min(100% - 2 * var(--page-margin), var(--page-max));
   margin: -0.62em auto 0;
@@ -97,7 +88,6 @@
 
 .titleBlock {
   position: relative;
-  z-index: 3;
   grid-row: 4;
   display: grid;
   gap: 1.25rem;
@@ -139,55 +129,54 @@
   gap: 0.5rem 1.75rem;
 }
 
-/* Layer labels: placed by the scene, shown only while the stage is pinned. */
-.labels {
+/* The rail: shown only while the stage is pinned and the walk is under way. */
+.rail {
   display: none;
   position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
+  right: var(--page-margin);
+  bottom: 1.5rem;
+  left: var(--page-margin);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  column-gap: var(--gutter);
   list-style: none;
+  pointer-events: none;
+  opacity: var(--rail, 0);
 }
-.labels li {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  text-align: center;
-  white-space: nowrap;
-  transform: translate3d(calc(var(--x, -999px) - 50%), calc(var(--y, -999px) - 100% - 1.5rem), 0);
-}
-.labels li::after {
+.rail::before {
   content: "";
   position: absolute;
-  top: calc(100% + 0.25rem);
-  left: 50%;
-  width: 1px;
-  height: calc(var(--lead, 0px) + 1rem);
-  background: var(--muted);
-  opacity: 0.65;
+  z-index: -1;
+  inset: -5rem calc(-1 * var(--page-margin)) -1.5rem;
+  background: linear-gradient(to bottom, transparent, rgb(19 20 22 / 0.9) 62%);
 }
-.labels li:nth-child(even) {
-  transform: translate3d(calc(var(--x, -999px) - 50%), calc(var(--y, -999px) + 1.5rem), 0);
+.rail li {
+  align-self: stretch;
+  padding-top: 0.875rem;
+  border-top: 2px solid var(--line);
+  transition: border-color var(--medium) var(--ease);
 }
-.labels li:nth-child(even)::after {
-  top: auto;
-  bottom: calc(100% + 0.25rem);
-}
-.labels strong {
+.rail strong {
   display: block;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition: color var(--fast) var(--ease);
+  color: var(--muted);
+  font-size: 1.0625rem;
+  font-weight: 560;
+  font-stretch: 108%;
+  line-height: 1.25;
+  transition: color var(--medium) var(--ease);
 }
-.labels li > span {
+.rail span {
   display: block;
+  margin-top: 0.125rem;
   color: var(--muted);
   font-size: var(--type-note);
   font-stretch: 82%;
 }
-.labels li[data-active="true"] strong {
-  color: var(--blue-light);
+.rail li[data-active="true"] {
+  border-top-color: var(--blue-light);
+}
+.rail li[data-active="true"] strong {
+  color: var(--fg);
 }
 
 .cutter {
@@ -195,7 +184,6 @@
   top: var(--header-height);
   bottom: 24%;
   left: 0;
-  z-index: 5;
   width: 1px;
   background: var(--blue-light);
   opacity: 0;
@@ -206,10 +194,11 @@
 .static {
   padding-block: clamp(3rem, 8vw, 6rem) clamp(5rem, 10vw, 8rem);
 }
-.exploded {
+.system {
   display: block;
-  width: min(100%, 60rem);
+  width: min(100%, 64rem);
   height: auto;
+  max-height: 36rem;
   margin-inline: auto;
 }
 .static ol {
@@ -267,55 +256,48 @@
   }
   .frame {
     width: calc(100% - 2 * var(--page-margin));
-    margin-block: 1rem 1.25rem;
+    margin-block: 0.5rem 1rem;
   }
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
   .hero:not([data-static]) {
-    height: 320svh;
+    height: 360svh;
   }
   .hero:not([data-static]) .stage {
     position: sticky;
     top: 0;
   }
-  .hero:not([data-static]) .labels {
+  .hero:not([data-static]) .ground {
     display: block;
+  }
+  .hero:not([data-static]) .rail {
+    display: grid;
   }
   .hero:not([data-static]) .static {
     display: none;
   }
 }
 
-/* Upright screens: shorter pin, and the labels become a list under the stack. */
+/* Upright screens: shorter pin, and the rail becomes a list at the foot. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 36rem) and (max-aspect-ratio: 9/10) {
   .hero:not([data-static]) {
-    height: 270svh;
+    height: 320svh;
   }
-  .hero:not([data-static]) .labels {
-    top: auto;
-    right: var(--page-margin);
-    bottom: 1.5rem;
-    left: var(--page-margin);
-    display: grid;
+  .hero:not([data-static]) .rail {
+    grid-template-columns: minmax(0, 1fr);
+    bottom: 1rem;
   }
-  .hero:not([data-static]) .labels li,
-  .hero:not([data-static]) .labels li:nth-child(even) {
-    position: static;
+  .hero:not([data-static]) .rail li {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    padding-block: 0.625rem;
-    border-top: 1px solid var(--line);
-    text-align: left;
-    transform: none;
+    padding-block: 0.5rem;
+    border-top-width: 1px;
   }
-  .hero:not([data-static]) .labels li::after {
-    display: none;
-  }
-  .hero:not([data-static]) .labels li > span {
+  .hero:not([data-static]) .rail span {
+    margin-top: 0;
     text-align: right;
-    white-space: normal;
   }
 }

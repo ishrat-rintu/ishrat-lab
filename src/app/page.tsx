@@ -6,6 +6,7 @@ import Lab from "@/app/components/lab/Lab";
 import Journey from "@/app/components/record/Journey";
 import Systems from "@/app/components/systems/Systems";
 import Work from "@/app/components/work/Work";
+import World from "@/app/components/world/World";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Journey />
       <Lab />
       <Contact />
+      <World />
     </main>
   );
 }

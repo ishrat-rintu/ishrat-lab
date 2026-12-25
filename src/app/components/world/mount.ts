@@ -1,17 +1,17 @@
 /*
- * Puts the hero scene on the page. It runs in a worker, so building it never
- * holds up the page; browsers that cannot hand a canvas to a worker (or draw
- * WebGL there) build it on the main thread instead.
+ * Puts the scene on the page. It runs in a worker, so building and drawing it
+ * never hold up the page; browsers that cannot hand a canvas to a worker (or
+ * draw WebGL there) build it on the main thread instead.
  */
 import type { FromScene, ToScene } from "./protocol";
-import type { HeroScene, SceneOptions } from "./scene";
+import type { SceneOptions, WorldScene } from "./scene";
 
-export async function mountHeroScene(host: HTMLElement, options: SceneOptions): Promise<HeroScene> {
+export async function mountWorld(host: HTMLElement, options: SceneOptions): Promise<WorldScene> {
   if (typeof Worker === "function" && "transferControlToOffscreen" in HTMLCanvasElement.prototype) {
     try {
       return await inWorker(host, options);
     } catch (error) {
-      console.warn("3D hero drawing on the main thread:", error);
+      console.warn("3D space drawing on the main thread:", error);
     }
   }
   return onPage(host, options);
@@ -24,11 +24,11 @@ function addCanvas(host: HTMLElement) {
   return canvas;
 }
 
-async function onPage(host: HTMLElement, options: SceneOptions): Promise<HeroScene> {
-  const { createHeroScene } = await import("./scene");
+async function onPage(host: HTMLElement, options: SceneOptions): Promise<WorldScene> {
+  const { createWorldScene } = await import("./scene");
   const canvas = addCanvas(host);
   try {
-    const scene = createHeroScene(canvas, options);
+    const scene = createWorldScene(canvas, options);
     return {
       ...scene,
       dispose() {
@@ -42,8 +42,8 @@ async function onPage(host: HTMLElement, options: SceneOptions): Promise<HeroSce
   }
 }
 
-function inWorker(host: HTMLElement, { compact, finePointer, onFrame, onContext }: SceneOptions) {
-  return new Promise<HeroScene>((resolve, reject) => {
+function inWorker(host: HTMLElement, { compact, onContext }: SceneOptions) {
+  return new Promise<WorldScene>((resolve, reject) => {
     const worker = new Worker(new URL("./scene.worker.ts", import.meta.url), { type: "module" });
     const canvas = addCanvas(host);
     const send = (message: ToScene, transfer: Transferable[] = []) => worker.postMessage(message, transfer);
@@ -67,11 +67,12 @@ function inWorker(host: HTMLElement, { compact, finePointer, onFrame, onContext 
       onContext(true);
     };
 
-    const scene: HeroScene = {
+    const scene: WorldScene = {
       ready,
-      setFrames: (frames) => send({ type: "frames", frames }),
-      setProgress: (value, immediate) => send({ type: "progress", value, immediate }),
+      setLayout: (layout) => send({ type: "layout", layout }),
+      setPose: (pose, immediate) => send({ type: "pose", pose, immediate }),
       setPointer: (x, y) => send({ type: "pointer", x, y }),
+      setLayers: (lit) => send({ type: "layers", lit }),
       setVisible: (value) => send({ type: "visible", value }),
       dispose,
     };
@@ -83,13 +84,12 @@ function inWorker(host: HTMLElement, { compact, finePointer, onFrame, onContext 
         resolve(scene);
       } else if (data.type === "ready") isReady();
       else if (data.type === "failed") fail(data.reason);
-      else if (data.type === "frame") onFrame(data.anchors, data.progress);
       else if (data.type === "context") onContext(data.lost);
     };
 
     try {
       const offscreen = canvas.transferControlToOffscreen();
-      send({ type: "build", canvas: offscreen, compact, finePointer }, [offscreen]);
+      send({ type: "build", canvas: offscreen, compact }, [offscreen]);
     } catch (error) {
       fail(error);
     }

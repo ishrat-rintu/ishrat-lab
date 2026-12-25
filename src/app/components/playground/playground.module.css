@@ -32,6 +32,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
+  background: var(--bg);
 }
 .split {
   display: grid;

@@ -3,12 +3,16 @@
 ## Idea
 
 **A product is five layers, and the interface is only the first.** Interface, API, real-time and
-events, data, intelligence. The hero is a machined "screen" that opens into those five layers;
-the same five bars (the *layer key*) then mark what every project used. Behind the last layer is
-the person, so the hero hands off into About.
+events, data, intelligence. They are five screen-shaped frames receding in depth, one per layer.
+Five lanes of fine streamlines arrive tangled and each leaves its own frame combed straight. The
+same five bars (the *layer key*) then mark what every project used.
 
-Three moments carry the spectacle: the drawing turning into metal, the camera orbiting as the
-layers separate, and the blank sheet that comes forward to become About. Everything else is quiet.
+The page is one passage through that space. The hero walks through the five frames; past them,
+each section is a room further in, reached through its own doorway. Behind the last layer is the
+person, so the hero hands off into About.
+
+The hero is where the space is the subject. After it, the space is the setting: it steps back
+behind anything there is to read and keeps its depth in the gaps.
 
 ## Colour
 
@@ -39,6 +43,9 @@ sets the attribute before the first paint, from the saved choice (`localStorage.
 system. The hero, footer and 404 page use `.surface-graphite` and stay dark: the metal was lit
 for a dark studio. Over the hero the header stays light on dark.
 
+The space takes its colours from the surface behind it: lit on graphite, ink on paper (About,
+and every plain section in the light theme), white on blue (Contact).
+
 Three more tokens differ by theme: `--alert` (a failed inspection), `--live` (a running
 experiment) and `--shadow` (under project screenshots).
 
@@ -63,7 +70,7 @@ a real sequence, no single accented word inside a headline.
 
 12 columns (`.grid-12`), content width `--page-max` (84rem), side margin `--page-margin`,
 section padding `--section-space`. Surfaces and images have square corners; buttons and inputs
-have a 2px radius. No cards, no drop shadows, no decorative grid outside the hero drawing.
+have a 2px radius. No cards, no drop shadows, no decorative grid.
 Rules separate real things only. Breakpoints: 48rem, 64rem, 80rem.
 
 ## Motion
@@ -77,24 +84,32 @@ Rules separate real things only. Breakpoints: 48rem, 64rem, 80rem.
   past (`data-scrub`).
 - Opening or closing anything that changes the page height dispatches `layoutchange`, and
   MotionRoot recalculates its scroll positions.
-- `prefers-reduced-motion`: no pins, no scrub, no line reveals; static drawings instead.
+- `prefers-reduced-motion`: no pins, no scrub, no line reveals, no 3D; static drawings instead.
 - Nothing is hidden by CSS waiting for JavaScript, and the hero headline is painted from the
   first frame.
 
 ## 3D
 
-- Plain Three.js, with no wrapper or helper libraries. Geometry is procedural, the studio
-  lighting is a procedural PMREM environment, nothing is fetched at runtime.
-- A 3D canvas is loaded only after the page is idle (hero) or near the viewport (pin field),
-  renders on demand, stops off screen, caps DPR at 1.75 and disposes what it creates.
-- The hero scene is built and drawn in a Web Worker (`hero/mount.ts` starts
-  `hero/scene.worker.ts`), so building it never blocks the page. Browsers that cannot draw
-  WebGL into an OffscreenCanvas build it on the main thread. Keep `hero/scene.ts` free of DOM
-  access so it works in both places.
-- Each 3D canvas has an SVG drawing with the same silhouette behind it. The hero's is
-  server-rendered and is what no-JavaScript, no-WebGL, data-saver and reduced-motion visitors
-  see; the pin field shows its own without WebGL or on data saver, and does not animate for
-  reduced motion.
+- Plain Three.js, with no wrapper or helper libraries. Geometry is procedural and every material
+  is a small custom shader: no lights, textures, shadow maps or post-processing. Nothing is
+  fetched at runtime.
+- Frames are matte grey with a slot of light under the head. Distance turns them into the surface
+  behind, not into glass, and they dissolve as the camera passes through. Streams are translucent
+  ribbons and hairlines; a surface seen edge-on fades so it does not stack into a hard stroke.
+- One canvas sits fixed behind the home page's content (`world/World.tsx`). It is loaded after
+  the page is idle, built and drawn in a Web Worker (on the main thread where a browser cannot),
+  draws only while something is changing, and caps its pixel ratio and pixel count. Keep
+  `world/scene.ts` free of DOM access so it works in both places.
+- Camera and arrangement are pure functions of the scroll position (`world/journey.ts`):
+  the rooms' table there is the place to change how a section looks.
+- **Words stay clear.** The page records where its text is, and every material fades behind it
+  (`world/mask.ts`). Add `data-quiet` to a graphic that is read like text, such as the timeline.
+  Sections that change without changing height are re-read after a click or key press.
+- `flow()` in `world/geometry.ts` and in `world/shaders.ts` is the same arithmetic. Change both.
+- The drawings (`hero/Drawing.tsx`) are projected from the same numbers, so the server-rendered
+  one registers with the first 3D frame. It is what no-JavaScript, no-WebGL, data-saver,
+  reduced-motion and short-screen visitors see. The pin field has its own drawn fallback.
+- `?force3d` skips the graphics hardware check, for testing on software renderers.
 
 ## Work explorer
 

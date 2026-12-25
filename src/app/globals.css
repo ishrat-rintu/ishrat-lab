@@ -87,6 +87,14 @@
   section[id] {
     scroll-margin-top: var(--header-height);
   }
+  /*
+   * Content above the space: the 3D canvas (world/) lies over the section
+   * backgrounds at z-index 1, so what a visitor reads and presses sits at 2.
+   */
+  :where(main > section:not(#top), body > footer) > * {
+    position: relative;
+    z-index: 2;
+  }
   h1,
   h2,
   h3 {

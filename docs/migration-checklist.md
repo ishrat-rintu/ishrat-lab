@@ -13,7 +13,7 @@ Status: **Kept** (unchanged), **Improved**, **Restored** (was missing from the r
 | Area | Existing implementation | Preserve | Required changes | Status |
 |---|---|---|---|---|
 | Header | Fixed bar, sliding underline on the active section, mobile menu | Yes | Playground link, theme switch | Improved |
-| Hero | Five-layer 3D assembly that opens on scroll, with a drawn fallback | Yes, until a new direction is chosen | Four directions to choose from; résumé and profile links | Waiting (links restored) |
+| Hero | Five-layer 3D assembly that opens on scroll, with a drawn fallback | Yes, until a new direction is chosen | Direction B + C chosen and built; résumé and profile links | Replaced |
 | About | Statement, portrait, facts, three working principles | Yes | Less weight on one employer; mention the thesis | Improved |
 | Work | Index of six, six project "rooms", filterable list of the rest | Yes, as detail content | Compact explorer in four categories | Replaced: the rooms open inside the explorer |
 | Expertise | Technology board linked to the projects that use each item | Yes | Add soft skills | Improved |
@@ -112,3 +112,23 @@ Run on 2026-12-25 against a local production build.
 
 Not tested: physical phones, the site as hosted on Vercel, and email delivery (needs the mail
 settings).
+
+## The B + C hero and page-wide space
+
+Run on 2026-12-25 against a local production build, on an Apple M5 Mac.
+
+| Check | Result |
+|---|---|
+| Types, lint, build | Pass |
+| Chrome, desktop, tablet and phone emulation; Safari engine (Playwright WebKit 26.5, desktop and iPhone 14 profile) | Hero and every section drawn in a worker; no console errors |
+| Sections and experiments | Explorer filters and project panels, expertise board, system flows, the three experiments, contact form validation, theme switch, mobile menu and 404 work |
+| Widths 320 to 1440 px | No horizontal scroll |
+| Fallbacks | Reduced motion, WebGL off, data saver, short screens and no JavaScript show the drawing; without OffscreenCanvas it draws on the main thread |
+| Text over the space | Sampled behind every text run at 1440 and 390 px in both themes, 2,210 runs: none below its contrast target because of the 3D |
+| Accessibility (axe, both themes, 390 and 1440 px, with and without reduced motion) | No violations, except a false report on the header in the light theme with reduced motion: it lies on the dark hero and reads clearly |
+| Scrolling, drawing on the main thread | 60 frames a second; no draw calls once the page is at rest |
+| `next dev` | One canvas under Strict Mode; no console errors |
+| Lighthouse 12.8, desktop | Accessibility, best practices and SEO 100. Performance 100 in seven of eight runs, 81 in the first run after the browser started |
+| Lighthouse 12.8, mobile | Accessibility, best practices and SEO 100. Performance 93 in three runs |
+
+Not tested: physical phones, Firefox, low-end graphics hardware and the site as hosted on Vercel.

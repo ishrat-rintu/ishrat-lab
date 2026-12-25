@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { RestDrawing } from "@/app/components/hero/Drawing";
+import { MarkDrawing } from "@/app/components/hero/Drawing";
 import { personalInfo } from "@/data";
 import styles from "@/app/components/chrome/chrome.module.css";
 
@@ -10,7 +10,8 @@ export default function NotFound() {
   return (
     <main id="main" tabIndex={-1} className={`surface-graphite ${styles.missing}`}>
       <div className="wrap">
-        <RestDrawing className={styles.missingDrawing} />
+        {/* The frames with nothing running through them. */}
+        <MarkDrawing className={styles.missingDrawing} />
         <h1 className="heading-section">Page not found</h1>
         <p className="lead">The address may be wrong, or the page has moved.</p>
         <Link className="btn btn-solid" href="/">

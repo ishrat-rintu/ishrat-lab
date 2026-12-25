@@ -3,7 +3,7 @@ import { COPY } from "@/content/copy";
 import { LAYERS } from "@/content/layers";
 import { GITHUB_URL, LINKEDIN_URL, RESUME_PATH } from "@/content/site";
 import { personalInfo } from "@/data";
-import { ExplodedDrawing, RestDrawing } from "./Drawing";
+import { RestDrawing, SystemDrawing } from "./Drawing";
 import HeroStage from "./HeroStage";
 import styles from "./hero.module.css";
 
@@ -12,12 +12,15 @@ export default function Hero() {
 
   return (
     <HeroStage>
+      {/* The sheet that becomes About. It lies under the 3D space, so the space draws on it. */}
+      <div className={styles.ground} aria-hidden="true">
+        <div className={styles.sheet} data-hero="sheet" />
+      </div>
+
       <div className={styles.stage} data-hero="stage">
-        <div className={styles.sheet} data-hero="sheet" aria-hidden="true" />
         <div className={styles.frame} data-hero="frame">
           <RestDrawing className={styles.rest} />
         </div>
-        <div className={styles.canvas} data-hero="canvas" aria-hidden="true" />
         <div className={styles.scrim} data-hero="exit" aria-hidden="true" />
 
         <h1 id="hero-title" className={styles.headline} data-hero="exit">
@@ -57,9 +60,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <ol className={styles.labels} aria-label="The five layers of a product">
+        {/* The rail: which of the five layers the walk is passing. */}
+        <ol className={styles.rail} aria-label="The five layers of a product">
           {LAYERS.map((layer) => (
-            <li key={layer.id} data-hero="label">
+            <li key={layer.id} data-hero="layer">
               <strong>{layer.name}</strong>
               <span>{layer.tools.join(", ")}</span>
             </li>
@@ -71,7 +75,7 @@ export default function Hero() {
       {/* Without motion or WebGL, the same five layers as a drawing and a list. */}
       <div className={styles.static}>
         <div className="wrap">
-          <ExplodedDrawing className={styles.exploded} />
+          <SystemDrawing className={styles.system} />
           <ol aria-label="The five layers of a product">
             {LAYERS.map((layer) => (
               <li key={layer.id}>

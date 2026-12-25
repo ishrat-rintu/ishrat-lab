@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Plus } from "lucide-react";
+import { lightLayers } from "@/app/components/world/events";
 import { LAYERS, type LayerId } from "@/content/layers";
 import styles from "./explorer.module.css";
 
@@ -72,6 +73,12 @@ export default function Explorer({ categories }: { categories: ExplorerCategory[
   }, [categories]);
 
   const everything = categories.flatMap((category) => category.projects);
+
+  // The space lights the layers of the open project, or of the chosen filter.
+  useEffect(() => {
+    const chosen = categories.flatMap((category) => category.projects).find((p) => p.slug === selected);
+    lightLayers("work", chosen ? chosen.layers : filter ? [filter] : []);
+  }, [categories, selected, filter]);
   const used = LAYERS.filter((layer) => everything.some((p) => p.layers.includes(layer.id)));
   const matches = (project: ExplorerProject) => !filter || project.layers.includes(filter);
 
